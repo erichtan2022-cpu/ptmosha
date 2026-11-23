@@ -61,74 +61,105 @@ export default function VerifikasiSertifikatPage() {
 
   const updateCertificates = useMutation(api.graduates.updateOfficialCertificates);
 
-  // Auto-sync Convex database in the background if any records are missing certificate numbers or images
+  // Auto-sync Convex database in the background if any records are missing from Convex or need updating
   useEffect(() => {
-    if (convexGraduates && convexGraduates.length > 0) {
+    if (convexGraduates !== undefined && convexGraduates.length > 0) {
+      const isMissingAny = INITIAL_GRADUATES_LIST.some(
+        (init) =>
+          !convexGraduates.some(
+            (g: any) =>
+              (g.certificateNumber && init.certificateNumber && g.certificateNumber.trim() === init.certificateNumber.trim()) ||
+              g.fullName.trim().toUpperCase() === init.fullName.trim().toUpperCase()
+          )
+      );
       const needsPatch = convexGraduates.some((g: any) => !g.certificateNumber || !g.certificateImageUrl);
-      if (needsPatch) {
+      if (isMissingAny || needsPatch) {
         updateCertificates().catch(() => {});
       }
     }
   }, [convexGraduates, updateCertificates]);
 
-  // Harmonize data: use Convex if returned and has items, otherwise fallback to rich local verified dataset
+  // Harmonize data: merge Convex records with local verified dataset so newly added certificates always appear immediately
   const graduatesList: GraduateRecord[] = useMemo(() => {
-    if (convexGraduates && convexGraduates.length > 0) {
-      return convexGraduates.map((g: any) => {
-        const isCommissioning =
-          g.trainingTopic?.toLowerCase().includes("commissioning") ||
-          g.certificateNumber?.includes("COF22") ||
-          g.certificateNumber?.includes("COL23");
-        const isOnlineCommissioning =
-          g.certificateNumber?.includes("COL23") ||
-          (isCommissioning && (g.venue?.toLowerCase().includes("zoom") || g.venue?.toLowerCase().includes("online")));
-        const isPLTS =
-          g.trainingTopic?.toLowerCase().includes("plts") ||
-          g.certificateNumber?.includes("PVOL06") ||
-          g.trainingCategory?.includes("PLTS");
+    const convexMapped: GraduateRecord[] =
+      convexGraduates && convexGraduates.length > 0
+        ? convexGraduates.map((g: any) => {
+            const isCommissioning =
+              g.trainingTopic?.toLowerCase().includes("commissioning") ||
+              g.certificateNumber?.includes("COF22") ||
+              g.certificateNumber?.includes("COL23");
+            const isOnlineCommissioning =
+              g.certificateNumber?.includes("COL23") ||
+              (isCommissioning && (g.venue?.toLowerCase().includes("zoom") || g.venue?.toLowerCase().includes("online")));
+            const isPLTS =
+              g.trainingTopic?.toLowerCase().includes("plts") ||
+              g.certificateNumber?.includes("PVOL06") ||
+              g.trainingCategory?.includes("PLTS");
 
-        const certNumber = getCertificateNumber(g.fullName, g.certificateNumber);
-        const certImageUrl = g.certificateImageUrl || getCertificateImage(certNumber, g.fullName);
+            const certNumber = getCertificateNumber(g.fullName, g.certificateNumber);
+            const certImageUrl = g.certificateImageUrl || getCertificateImage(certNumber, g.fullName);
 
-        return {
-          id: g._id || g.id,
-          fullName: g.fullName,
-          completionDate: g.completionDate,
-          trainingTopic: g.trainingTopic,
-          trainingCategory: g.trainingCategory || (isPLTS ? "Renewable Energy (PLTS)" : "Commissioning & Engineering"),
-          certificateNumber: certNumber,
-          institution: g.institution,
-          grade: g.grade,
-          hours: g.hours,
-          status: (g.status as "verified") || "verified",
-          notes: g.notes,
-          venue: g.venue || (isOnlineCommissioning ? "ONLINE VIA ZOOM" : isCommissioning ? "BATAM" : isPLTS ? "ONLINE VIA ZOOM" : undefined),
-          instructor: g.instructor || ((isCommissioning || isPLTS) ? "Emos Arapenta Ginting" : undefined),
-          certificateImageUrl: certImageUrl,
-          topics: isOnlineCommissioning
-            ? COMMISSIONING_ONLINE_TOPICS
-            : isCommissioning
-            ? COMMISSIONING_TOPICS
-            : isPLTS
-            ? PLTS_TOPICS
-            : undefined,
-          issuer: "PT Mosha Sinalsal Solusi & MASEBI",
-          signatory1: {
-            name: (isCommissioning || isPLTS) ? "Emos Arapenta Ginting" : "Ir. Mosha Sinalsal, M.T., IPM.",
-            role: (isCommissioning || isPLTS)
-              ? "Manager & Instructor PT Mosha Sinalsal Solusi"
-              : "Direktur Utama PT Mosha Sinalsal Solusi",
-          },
-          signatory2: {
-            name: "Masyarakat Sistem Energi Berkelanjutan Indonesia",
-            role: "Partner Asosiasi (MASEBI)",
-          },
-        };
-      });
+            return {
+              id: g._id || g.id,
+              fullName: g.fullName,
+              completionDate: g.completionDate,
+              trainingTopic: g.trainingTopic,
+              trainingCategory: g.trainingCategory || (isPLTS ? "Renewable Energy (PLTS)" : "Commissioning & Engineering"),
+              certificateNumber: certNumber,
+              institution: g.institution,
+              grade: g.grade,
+              hours: g.hours,
+              status: (g.status as "verified") || "verified",
+              notes: g.notes,
+              venue: g.venue || (isOnlineCommissioning ? "ONLINE VIA ZOOM" : isCommissioning ? "BATAM" : isPLTS ? "ONLINE VIA ZOOM" : undefined),
+              instructor: g.instructor || ((isCommissioning || isPLTS) ? "Emos Arapenta Ginting" : undefined),
+              certificateImageUrl: certImageUrl,
+              topics: isOnlineCommissioning
+                ? COMMISSIONING_ONLINE_TOPICS
+                : isCommissioning
+                ? COMMISSIONING_TOPICS
+                : isPLTS
+                ? PLTS_TOPICS
+                : undefined,
+              issuer: "PT Mosha Sinalsal Solusi & MASEBI",
+              signatory1: {
+                name: (isCommissioning || isPLTS) ? "Emos Arapenta Ginting" : "Ir. Mosha Sinalsal, M.T., IPM.",
+                role: (isCommissioning || isPLTS)
+                  ? "Manager & Instructor PT Mosha Sinalsal Solusi"
+                  : "Direktur Utama PT Mosha Sinalsal Solusi",
+              },
+              signatory2: {
+                name: "Masyarakat Sistem Energi Berkelanjutan Indonesia",
+                role: "Partner Asosiasi (MASEBI)",
+              },
+            };
+          })
+        : [];
+
+    // Master map of verified alumni (starts with all records from INITIAL_GRADUATES_LIST)
+    const combinedMap = new Map<string, GraduateRecord>();
+    for (const init of INITIAL_GRADUATES_LIST) {
+      const key = (init.certificateNumber || init.fullName).trim().toUpperCase();
+      combinedMap.set(key, init);
     }
 
-    // Fallback to local verified list with client filtering
-    let list = INITIAL_GRADUATES_LIST;
+    // Merge in records from Convex
+    for (const g of convexMapped) {
+      const key = (g.certificateNumber || g.fullName).trim().toUpperCase();
+      if (combinedMap.has(key)) {
+        const existing = combinedMap.get(key)!;
+        combinedMap.set(key, {
+          ...existing,
+          id: g.id || existing.id,
+          certificateImageUrl: existing.certificateImageUrl || g.certificateImageUrl,
+        });
+      } else {
+        combinedMap.set(key, g);
+      }
+    }
+
+    let list = Array.from(combinedMap.values());
+
     if (selectedCategory !== "all") {
       list = list.filter((g) => g.trainingCategory === selectedCategory);
     }
