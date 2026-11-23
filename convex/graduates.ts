@@ -161,6 +161,35 @@ export const INITIAL_GRADUATES: GraduateSeed[] = [
     certificateImageUrl: "/images/certificates/sertifikat-wahyu-hidayat.png",
     notes: "Menyelesaikan program pelatihan teknis Commissioning in Oil & Gas and Power Plant Project di Batam.",
   },
+  // Commissioning in Oil & Gas and Power Plant Project (Online - 13 November 2026)
+  {
+    fullName: "TONY FEBRIYANTO",
+    completionDate: "13 November 2026",
+    trainingTopic: "Commissioning in Oil & Gas and Power Plant Project",
+    trainingCategory: "Commissioning & Engineering",
+    certificateNumber: "MSS-COL23-112601",
+    institution: "Peserta Profesional",
+    hours: "32 Jam Pelatihan",
+    status: "verified",
+    venue: "ONLINE VIA ZOOM",
+    instructor: "Emos Arapenta Ginting",
+    certificateImageUrl: "/images/certificates/sertifikat-tony-febriyanto.jpg",
+    notes: "Menyelesaikan program pelatihan teknis Commissioning in Oil & Gas and Power Plant Project secara Online via Zoom.",
+  },
+  {
+    fullName: "ARNALDO",
+    completionDate: "13 November 2026",
+    trainingTopic: "Commissioning in Oil & Gas and Power Plant Project",
+    trainingCategory: "Commissioning & Engineering",
+    certificateNumber: "MSS-COL23-112602",
+    institution: "Peserta Profesional",
+    hours: "32 Jam Pelatihan",
+    status: "verified",
+    venue: "ONLINE VIA ZOOM",
+    instructor: "Emos Arapenta Ginting",
+    certificateImageUrl: "/images/certificates/sertifikat-arnaldo.jpg",
+    notes: "Menyelesaikan program pelatihan teknis Commissioning in Oil & Gas and Power Plant Project secara Online via Zoom.",
+  },
 ];
 
 export const listGraduates = query({
@@ -376,7 +405,72 @@ export const updateOfficialCertificates = mutation({
           instructor: "Emos Arapenta Ginting",
         });
         updatedCount++;
+      } else if (nameUpper.includes("TONY FEBRIYANTO")) {
+        await ctx.db.patch(g._id, {
+          certificateNumber: "MSS-COL23-112601",
+          trainingTopic: "Commissioning in Oil & Gas and Power Plant Project",
+          completionDate: "13 November 2026",
+          trainingCategory: "Commissioning & Engineering",
+          certificateImageUrl: "/images/certificates/sertifikat-tony-febriyanto.jpg",
+          venue: "ONLINE VIA ZOOM",
+          instructor: "Emos Arapenta Ginting",
+          notes: "Menyelesaikan program pelatihan teknis Commissioning in Oil & Gas and Power Plant Project secara Online via Zoom.",
+        });
+        updatedCount++;
+      } else if (nameUpper.includes("ARNALDO")) {
+        await ctx.db.patch(g._id, {
+          certificateNumber: "MSS-COL23-112602",
+          trainingTopic: "Commissioning in Oil & Gas and Power Plant Project",
+          completionDate: "13 November 2026",
+          trainingCategory: "Commissioning & Engineering",
+          certificateImageUrl: "/images/certificates/sertifikat-arnaldo.jpg",
+          venue: "ONLINE VIA ZOOM",
+          instructor: "Emos Arapenta Ginting",
+          notes: "Menyelesaikan program pelatihan teknis Commissioning in Oil & Gas and Power Plant Project secara Online via Zoom.",
+        });
+        updatedCount++;
       }
+    }
+
+    // Ensure Tony & Arnaldo are inserted if not present in DB
+    const hasTony = graduates.some((g) => g.fullName.toUpperCase().includes("TONY FEBRIYANTO"));
+    if (!hasTony) {
+      await ctx.db.insert("trainingGraduates", {
+        fullName: "TONY FEBRIYANTO",
+        completionDate: "13 November 2026",
+        trainingTopic: "Commissioning in Oil & Gas and Power Plant Project",
+        trainingCategory: "Commissioning & Engineering",
+        certificateNumber: "MSS-COL23-112601",
+        institution: "Peserta Profesional",
+        hours: "32 Jam Pelatihan",
+        status: "verified",
+        venue: "ONLINE VIA ZOOM",
+        instructor: "Emos Arapenta Ginting",
+        certificateImageUrl: "/images/certificates/sertifikat-tony-febriyanto.jpg",
+        notes: "Menyelesaikan program pelatihan teknis Commissioning in Oil & Gas and Power Plant Project secara Online via Zoom.",
+        createdAt: Date.now() - 1000,
+      });
+      updatedCount++;
+    }
+
+    const hasArnaldo = graduates.some((g) => g.fullName.toUpperCase().includes("ARNALDO"));
+    if (!hasArnaldo) {
+      await ctx.db.insert("trainingGraduates", {
+        fullName: "ARNALDO",
+        completionDate: "13 November 2026",
+        trainingTopic: "Commissioning in Oil & Gas and Power Plant Project",
+        trainingCategory: "Commissioning & Engineering",
+        certificateNumber: "MSS-COL23-112602",
+        institution: "Peserta Profesional",
+        hours: "32 Jam Pelatihan",
+        status: "verified",
+        venue: "ONLINE VIA ZOOM",
+        instructor: "Emos Arapenta Ginting",
+        certificateImageUrl: "/images/certificates/sertifikat-arnaldo.jpg",
+        notes: "Menyelesaikan program pelatihan teknis Commissioning in Oil & Gas and Power Plant Project secara Online via Zoom.",
+        createdAt: Date.now(),
+      });
+      updatedCount++;
     }
 
     return { updatedCount };

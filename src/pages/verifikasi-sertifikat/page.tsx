@@ -29,6 +29,7 @@ import {
   type GraduateRecord,
   INITIAL_GRADUATES_LIST,
   COMMISSIONING_TOPICS,
+  COMMISSIONING_ONLINE_TOPICS,
   PLTS_TOPICS,
   getCertificateNumber,
   getCertificateImage,
@@ -76,7 +77,11 @@ export default function VerifikasiSertifikatPage() {
       return convexGraduates.map((g: any) => {
         const isCommissioning =
           g.trainingTopic?.toLowerCase().includes("commissioning") ||
-          g.certificateNumber?.includes("COF22");
+          g.certificateNumber?.includes("COF22") ||
+          g.certificateNumber?.includes("COL23");
+        const isOnlineCommissioning =
+          g.certificateNumber?.includes("COL23") ||
+          (isCommissioning && (g.venue?.toLowerCase().includes("zoom") || g.venue?.toLowerCase().includes("online")));
         const isPLTS =
           g.trainingTopic?.toLowerCase().includes("plts") ||
           g.certificateNumber?.includes("PVOL06") ||
@@ -90,17 +95,23 @@ export default function VerifikasiSertifikatPage() {
           fullName: g.fullName,
           completionDate: g.completionDate,
           trainingTopic: g.trainingTopic,
-          trainingCategory: g.trainingCategory || (isPLTS ? "Renewable Energy (PLTS)" : "Pelatihan Profesional"),
+          trainingCategory: g.trainingCategory || (isPLTS ? "Renewable Energy (PLTS)" : "Commissioning & Engineering"),
           certificateNumber: certNumber,
           institution: g.institution,
           grade: g.grade,
           hours: g.hours,
           status: (g.status as "verified") || "verified",
           notes: g.notes,
-          venue: g.venue || (isCommissioning ? "BATAM" : isPLTS ? "ONLINE VIA ZOOM" : undefined),
+          venue: g.venue || (isOnlineCommissioning ? "ONLINE VIA ZOOM" : isCommissioning ? "BATAM" : isPLTS ? "ONLINE VIA ZOOM" : undefined),
           instructor: g.instructor || ((isCommissioning || isPLTS) ? "Emos Arapenta Ginting" : undefined),
           certificateImageUrl: certImageUrl,
-          topics: isCommissioning ? COMMISSIONING_TOPICS : isPLTS ? PLTS_TOPICS : undefined,
+          topics: isOnlineCommissioning
+            ? COMMISSIONING_ONLINE_TOPICS
+            : isCommissioning
+            ? COMMISSIONING_TOPICS
+            : isPLTS
+            ? PLTS_TOPICS
+            : undefined,
           issuer: "PT Mosha Sinalsal Solusi & MASEBI",
           signatory1: {
             name: (isCommissioning || isPLTS) ? "Emos Arapenta Ginting" : "Ir. Mosha Sinalsal, M.T., IPM.",

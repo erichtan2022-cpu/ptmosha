@@ -38,6 +38,16 @@ export const COMMISSIONING_TOPICS = [
   "10 System Handover",
 ];
 
+export const COMMISSIONING_ONLINE_TOPICS = [
+  "01 Introduction to Pre-Commissioning & Commissioning",
+  "02 System, Sub-System Limit / P&ID Markup",
+  "03 Plan and Strategy of Commissioning",
+  "04 Mechanical Completion",
+  "05 Commissioning System Prioritization",
+  "06 Commissioning & Start-up of Hydrocarbon and Non-Hydrocarbon Systems",
+  "07 System Handover",
+];
+
 export const PLTS_TOPICS = [
   "01 Perkenalan System PLTS",
   "02 Komponen System PLTS : Modul PV Inverter dan Baterai",
@@ -56,6 +66,8 @@ export const CERTIFICATE_NUMBER_MAP: Record<string, string> = {
   "JETHRO BRYAN SITORUS": "MSS-PVOL06-102608",
   "KAISAR ALI KAMARLIS": "MSS-COF22-092601",
   "WAHYU HIDAYAT": "MSS-COF22-092602",
+  "TONY FEBRIYANTO": "MSS-COL23-112601",
+  "ARNALDO": "MSS-COL23-112602",
 };
 
 export const CERTIFICATE_IMAGE_MAP: Record<string, string> = {
@@ -69,6 +81,8 @@ export const CERTIFICATE_IMAGE_MAP: Record<string, string> = {
   "MSS-PVOL06-102606": "/images/certificates/sertifikat-yudha-septiawan.jpg",
   "MSS-PVOL06-102607": "/images/certificates/sertifikat-muhammad-reza-fathoni.jpg",
   "MSS-PVOL06-102608": "/images/certificates/sertifikat-jethro-bryan-sitorus.jpg",
+  "MSS-COL23-112601": "/images/certificates/sertifikat-tony-febriyanto.jpg",
+  "MSS-COL23-112602": "/images/certificates/sertifikat-arnaldo.jpg",
 };
 
 export function getCertificateNumber(fullName?: string, existingCertNumber?: string): string {
@@ -363,6 +377,58 @@ export const INITIAL_GRADUATES_LIST: GraduateRecord[] = [
     topics: COMMISSIONING_TOPICS,
     status: "verified",
     notes: "Menyelesaikan program pelatihan teknis Commissioning in Oil & Gas and Power Plant Project di Batam.",
+    issuer: "PT Mosha Sinalsal Solusi & MASEBI",
+    signatory1: {
+      name: "Emos Arapenta Ginting",
+      role: "Manager & Instructor PT Mosha Sinalsal Solusi",
+    },
+    signatory2: {
+      name: "Masyarakat Sistem Energi Berkelanjutan Indonesia",
+      role: "Partner Asosiasi (MASEBI)",
+    },
+  },
+
+  // Commissioning in Oil & Gas and Power Plant Project (Online - 13 November 2026)
+  {
+    id: "grad-ogp-003",
+    fullName: "TONY FEBRIYANTO",
+    completionDate: "13 November 2026",
+    trainingTopic: "Commissioning in Oil & Gas and Power Plant Project",
+    trainingCategory: "Commissioning & Engineering",
+    certificateNumber: "MSS-COL23-112601",
+    institution: "Peserta Profesional",
+    hours: "32 Jam Pelatihan",
+    venue: "ONLINE VIA ZOOM",
+    instructor: "Emos Arapenta Ginting",
+    certificateImageUrl: "/images/certificates/sertifikat-tony-febriyanto.jpg",
+    topics: COMMISSIONING_ONLINE_TOPICS,
+    status: "verified",
+    notes: "Menyelesaikan program pelatihan teknis Commissioning in Oil & Gas and Power Plant Project secara Online via Zoom.",
+    issuer: "PT Mosha Sinalsal Solusi & MASEBI",
+    signatory1: {
+      name: "Emos Arapenta Ginting",
+      role: "Manager & Instructor PT Mosha Sinalsal Solusi",
+    },
+    signatory2: {
+      name: "Masyarakat Sistem Energi Berkelanjutan Indonesia",
+      role: "Partner Asosiasi (MASEBI)",
+    },
+  },
+  {
+    id: "grad-ogp-004",
+    fullName: "ARNALDO",
+    completionDate: "13 November 2026",
+    trainingTopic: "Commissioning in Oil & Gas and Power Plant Project",
+    trainingCategory: "Commissioning & Engineering",
+    certificateNumber: "MSS-COL23-112602",
+    institution: "Peserta Profesional",
+    hours: "32 Jam Pelatihan",
+    venue: "ONLINE VIA ZOOM",
+    instructor: "Emos Arapenta Ginting",
+    certificateImageUrl: "/images/certificates/sertifikat-arnaldo.jpg",
+    topics: COMMISSIONING_ONLINE_TOPICS,
+    status: "verified",
+    notes: "Menyelesaikan program pelatihan teknis Commissioning in Oil & Gas and Power Plant Project secara Online via Zoom.",
     issuer: "PT Mosha Sinalsal Solusi & MASEBI",
     signatory1: {
       name: "Emos Arapenta Ginting",
