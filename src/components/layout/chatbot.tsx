@@ -634,7 +634,7 @@ function generateSmartConsultantResponse(
         "☀️ **2. Pengenalan, Desain & Commissioning PLTS (Online)**\n" +
         "• **Fokus**: Sistem Energi Terbarukan & Tenaga Surya (Modul PV, Inverter Hibrida, Baterai, Distribusi DC, Desain & Commissioning PLTS).\n" +
         "• **Metode**: **Online via Google Meet / Zoom** (dari seluruh Indonesia).\n" +
-        "• **Jadwal**: Minggu, 06 Desember 2026 | 18.00 – 21.30 WIB | Biaya: **Rp 300.000**\n" +
+        "• **Jadwal**: Minggu, 06 Desember 2026 | 18.30 – 21.30 WIB | Biaya: **Rp 300.000**\n" +
         "• **Pendaftaran**: [bit.ly/3T6EePy](https://bit.ly/3T6EePy) | WA: 0822268195332 / 082392907198\n\n" +
         "⚙️ **3. Commissioning Fasilitas Oil & Gas & Pembangkit Listrik (Tatap Muka Batam)**\n" +
         "• **Fokus**: Fasilitas industri Migas & Pembangkit Listrik konvensional (10 Modul: P&ID Markup, Mechanical Completion, ITR, Vendor Support, Piping, E&I, Hydrocarbon Startup, Handover).\n" +
@@ -724,7 +724,7 @@ function generateSmartConsultantResponse(
         "☀️ **Pelatihan Profesional: Pengenalan, Desain & Commissioning PLTS (Sistem Pembangkit Listrik Tenaga Surya)**\n\n" +
         "Diselenggarakan oleh **PT Mosha Sinalsal Solusi & Masebi** secara Online via Google Meet / Zoom.\n\n" +
         "• 🗓️ **Hari & Tanggal**: Minggu, 06 Desember 2026\n" +
-        "• ⏰ **Waktu**: 18.00 – 21.30 WIB\n" +
+        "• ⏰ **Waktu**: 18.30 – 21.30 WIB\n" +
         "• 💻 **Platform**: Online via Google Meet / Zoom\n" +
         "• ⚡ **Topik Bahasan Utama**:\n" +
         "  1. Panel Surya Utama (High Efficiency)\n" +

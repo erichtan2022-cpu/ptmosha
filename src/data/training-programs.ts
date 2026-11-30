@@ -131,7 +131,7 @@ export const AVAILABLE_TRAININGS: TrainingOption[] = [
     feeFormatted: "Rp 300.000",
     feeWords: "Tiga Ratus Ribu Rupiah",
     schedule: "Minggu, 06 Desember 2026",
-    time: "18.00 – 21.30 WIB",
+    time: "18.30 – 21.30 WIB",
     location: "Online Training Lewat Google Meet",
     mode: "Online",
     organizer: "PT Mosha Sinalsal Solusi dan Masyarakat Sistem Energi Berkelanjutan Indonesia (www.masebi.org)",

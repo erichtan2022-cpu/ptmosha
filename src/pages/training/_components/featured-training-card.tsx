@@ -851,7 +851,7 @@ export default function FeaturedTrainingCard() {
                   </div>
                   <div className="flex items-center gap-2 text-muted-foreground">
                     <Clock className="size-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                    <span>18.00 – 21.30 WIB</span>
+                    <span>18.30 – 21.30 WIB</span>
                   </div>
                   <div className="flex items-center gap-2 text-muted-foreground">
                     <Video className="size-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
@@ -910,7 +910,7 @@ export default function FeaturedTrainingCard() {
                     </Badge>
                   </div>
                   <p className="text-[11px] text-muted-foreground">
-                    Batas bayar: <strong className="text-foreground">28 Nov 2026</strong> • BCA 3262681995
+                    Batas bayar: <strong className="text-foreground">05 Des 2026</strong> • BCA 3262681995
                   </p>
                 </div>
               </div>

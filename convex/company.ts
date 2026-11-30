@@ -36,7 +36,7 @@ export const COMPANY_PROFILE_DATA = {
       topic: "Pengenalan, Desain & Commissioning PLTS (Sistem Pembangkit Listrik Tenaga Surya)",
       type: "Online (Google Meet / Zoom)",
       date: "Minggu, 06 Desember 2026",
-      time: "18.00 – 21.30 WIB",
+      time: "18.30 – 21.30 WIB",
       organizer: "PT Mosha Sinalsal Solusi & Masebi",
       location: "Online via Google Meet / Zoom",
       registrationUrl: "https://bit.ly/3T6EePy",
