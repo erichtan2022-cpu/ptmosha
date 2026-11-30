@@ -847,7 +847,7 @@ export default function FeaturedTrainingCard() {
                 <div className="p-3 rounded-xl bg-emerald-500/5 border border-emerald-500/20 space-y-1.5 text-xs">
                   <div className="flex items-center gap-2 text-foreground">
                     <Calendar className="size-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                    <span className="font-bold">Minggu, 29 November 2026</span>
+                    <span className="font-bold">Minggu, 06 Desember 2026</span>
                   </div>
                   <div className="flex items-center gap-2 text-muted-foreground">
                     <Clock className="size-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />

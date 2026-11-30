@@ -37,9 +37,9 @@ YOUR MANDATE:
    B. [ONLINE] "Pengenalan, Desain & Commissioning PLTS (Sistem Pembangkit Listrik Tenaga Surya)"
       • Penyelenggara: PT Mosha Sinalsal Solusi & Masyarakat Sistem Energi Berkelanjutan Indonesia (Masebi - www.masebi.org)
       • Mode: Online via Google Meet / Zoom
-      • Jadwal: Sabtu, 17 Oktober 2026 | 18.00 – 21.30 WIB
-      • Biaya Training: Rp 250.000 (Dua Ratus Lima Puluh Ribu Rupiah)
-      • Batas Pembayaran: Paling lambat 16 Oktober 2026
+      • Jadwal: Minggu, 06 Desember 2026 | 18.00 – 21.30 WIB
+      • Biaya Training: Rp 300.000 (Tiga Ratus Ribu Rupiah)
+      • Batas Pembayaran: Paling lambat 05 Desember 2026
       • Rekening Pembayaran Resmi: Bank Central Asia (BCA) No. 3262681995 a.n. PT Mosha Sinalsal Solusi
       • Email Konfirmasi: moshasolusi@gmail.com | staff@moshassolusi.com | emosag@moshassolusi.com
       • Topik: Panel Surya Utama, Inverter Hibrida Cerdas, Baterai Terintegrasi, Distribusi DC, Smart Metering, Desain & Commissioning PLTS.
@@ -55,7 +55,7 @@ YOUR MANDATE:
       • Link Daftar: Menu /pendaftaran | WA Admin: 082268195332
 4. If a user asks what is the difference between them, explain:
    - HOMER PRO: Fokus software simulasi & analisis desain PLTS Hybrid menggunakan HOMER Pro — paling baru, online, Rp 300.000, Minggu 1 November 2026.
-   - PLTS Commissioning: Fokus pada pengenalan, desain & commissioning sistem PLTS secara umum — online, Rp 250.000, 17 Oktober 2026.
+   - PLTS Commissioning: Fokus pada pengenalan, desain & commissioning sistem PLTS secara umum — online, Rp 300.000, 06 Desember 2026.
    - Oil & Gas Offline Batam: Fokus commissioning fasilitas Migas & pembangkit listrik — tatap muka di Batam, Rp 1.500.000, 26–27 September 2026.
    - Pendaftaran: Semua bisa didaftarkan langsung melalui menu "Pendaftaran & Bayar" (/pendaftaran) atau via WhatsApp panitia.
 5. CROSS-DISCIPLINARY GUIDANCE: If a user with non-technical background (e.g. Akuntansi / Accounting, Ekonomi, Manajemen) expresses interest in technical fields like Commissioning, Oil & Gas, or Renewable Energy, warmly validate their interest! Explain how foundational training can give them a unique competitive edge in project administration, cost control, and engineering management.
@@ -158,7 +158,7 @@ Bank BCA: ${COMPANY_PROFILE_DATA.bankAccount.accountNumber} a/n ${COMPANY_PROFIL
 PELATIHAN TERBARU 1 (ONLINE VIA ZOOM / MEET):
 • Topik: Pengenalan, Desain & Commissioning PLTS (Sistem Pembangkit Listrik Tenaga Surya)
 • Format: Online via Google Meet / Zoom
-• Jadwal: Sabtu, 17 Oktober 2026 | 18.00 – 21.30 WIB
+• Jadwal: Minggu, 06 Desember 2026 | 18.00 – 21.30 WIB
 • Penyelenggara: PT Mosha Sinalsal Solusi & Masebi (Masyarakat Sistem Energi Berkelanjutan Indonesia)
 • Fokus Materi: Panel Surya Modul PV, Inverter Hibrida Cerdas, Sistem Penyimpanan Baterai Terintegrasi, Distribusi Arus DC, Smart Grid & Metering, Desain & Prosedur Commissioning PLTS
 • Benefit: Softcopy Modul Training, Sertifikat Dari Perusahaan, Rekaman Video Training, Grup PLTS & Komunitas, Peluang Kerjasama Bisnis
@@ -240,7 +240,7 @@ ${JSON.stringify(currentProfile, null, 2)}
           `☀️ **1. Pengenalan, Desain & Commissioning PLTS (Terbaru)**\n` +
           `• **Topik**: Sistem Tenaga Surya ramah lingkungan (Modul PV, Inverter Hibrida Cerdas, Baterai Terintegrasi, Distribusi DC, Smart Grid, Commissioning PLTS).\n` +
           `• **Mode**: **Online via Google Meet / Zoom** (bisa diikuti dari seluruh Indonesia).\n` +
-          `• **Jadwal**: Sabtu, 17 Oktober 2026 (18.00 – 21.30 WIB).\n` +
+          `• **Jadwal**: Minggu, 06 Desember 2026 (18.00 – 21.30 WIB).\n` +
           `• **Pendaftaran**: [bit.ly/3T6EePy](https://bit.ly/3T6EePy) | WA: 0822268195332 / 082392907198\n\n` +
           `⚙️ **2. Commissioning Fasilitas Oil & Gas & Pembangkit Listrik**\n` +
           `• **Topik**: Sistem industri Migas & Power Plant konvensional (10 Modul: P&ID Markup, Mechanical Completion, ITR, Piping, E&I, Hydrocarbon Startup, Handover).\n` +
@@ -262,7 +262,7 @@ ${JSON.stringify(currentProfile, null, 2)}
         return (
           `PT Mosha Sinalsal Solusi saat ini membuka pendaftaran untuk **2 Pelatihan Unggulan Terdekat**:\n\n` +
           `☀️ **1. [TERBARU - ONLINE] Pengenalan, Desain & Commissioning PLTS**\n` +
-          `• **Jadwal:** Sabtu, 17 Oktober 2026 | 18.00 – 21.30 WIB\n` +
+          `• **Jadwal:** Minggu, 06 Desember 2026 | 18.00 – 21.30 WIB\n` +
           `• **Mode:** Online via Google Meet / Zoom\n` +
           `• **Materi:** Panel Surya PV, Inverter Hibrida Cerdas, Baterai Terintegrasi, Distribusi DC, Smart Metering, Desain & Commissioning PLTS\n` +
           `• **Benefit:** Modul Softcopy, Sertifikat Perusahaan, Rekaman Video, Grup PLTS & Komunitas, Kerjasama Bisnis\n` +
@@ -281,7 +281,7 @@ ${JSON.stringify(currentProfile, null, 2)}
         return (
           `Untuk bidang **PLTS (Pembangkit Listrik Tenaga Surya)**, kami memiliki pelatihan terbaru:\n\n` +
           `☀️ **Pengenalan, Desain & Commissioning PLTS** (Bersama PT Mosha & Masebi)\n` +
-          `• **Jadwal:** Sabtu, 17 Oktober 2026 | 18.00 – 21.30 WIB\n` +
+          `• **Jadwal:** Minggu, 06 Desember 2026 | 18.00 – 21.30 WIB\n` +
           `• **Format:** Online via Google Meet / Zoom\n` +
           `• **Pokok Bahasan:** Panel Surya Efisiensi Tinggi, Inverter Hibrida Cerdas, Baterai Terintegrasi, Distribusi Arus DC, Smart Grid, Desain & Prosedur Commissioning PLTS\n` +
           `• **Benefit:** Softcopy Modul, Sertifikat Perusahaan, Rekaman Video, Komunitas PLTS, Peluang Kerjasama Bisnis\n` +

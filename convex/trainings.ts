@@ -31,7 +31,7 @@ export const SEED_TRAININGS_DATA: TrainingItem[] = [
     category: "Renewable Energy (PLTS)",
     targetAudience: ["Engineers", "Teknisi Listrik", "Solar Installer", "Mahasiswa Teknik", "Praktisi Energi Terbarukan", "Pelaku Usaha Energi"],
     level: "Pemula - Menengah",
-    duration: "Sabtu, 17 Oktober 2026 (18.00 - 21.30 WIB)",
+    duration: "Minggu, 06 Desember 2026 (18.00 - 21.30 WIB)",
     mode: "Online (Google Meet / Zoom)",
     certification: "Sertifikat Dari Perusahaan (PT Mosha & Masebi)",
     requirements: ["Koneksi Internet & Laptop/HP untuk Google Meet / Zoom", "Minat di bidang energi terbarukan / PLTS"],
@@ -39,7 +39,7 @@ export const SEED_TRAININGS_DATA: TrainingItem[] = [
     tags: ["plts", "solar", "surya", "energi terbarukan", "commissioning plts", "inverter", "baterai", "masebi"],
     careerPaths: ["Solar PV Engineer", "PLTS Commissioning Specialist", "Renewable Energy Consultant", "Solar Project Developer"],
     benefits: ["Softcopy Modul Training", "Sertifikat Dari Perusahaan", "Rekaman Video Training", "Grup PLTS & Komunitas", "Peluang Kerjasama Bisnis"],
-    notes: "Online via Google Meet/Zoom, 17 Oktober 2026, 18.00 - 21.30 WIB",
+    notes: "Online via Google Meet/Zoom, 06 Desember 2026, 18.00 - 21.30 WIB",
     url: "https://bit.ly/3T6EePy",
     status: "active"
   },

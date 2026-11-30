@@ -35,7 +35,7 @@ export const COMPANY_PROFILE_DATA = {
       id: "plts-commissioning",
       topic: "Pengenalan, Desain & Commissioning PLTS (Sistem Pembangkit Listrik Tenaga Surya)",
       type: "Online (Google Meet / Zoom)",
-      date: "Sabtu, 17 Oktober 2026",
+      date: "Minggu, 06 Desember 2026",
       time: "18.00 – 21.30 WIB",
       organizer: "PT Mosha Sinalsal Solusi & Masebi",
       location: "Online via Google Meet / Zoom",
@@ -95,7 +95,7 @@ export const COMPANY_PROFILE_DATA = {
   ],
   upcomingSchedule: {
     topic: "Pengenalan, Desain & Commissioning PLTS (Online: 17 Okt 2026) & Commissioning Oil & Gas (Offline Batam: 26-27 Sept 2026)",
-    date: "17 Oktober 2026 (Online PLTS) & 26 – 27 September 2026 (Offline Batam)",
+    date: "06 Desember 2026 (Online PLTS) & 26 – 27 September 2026 (Offline Batam)",
     time: "18.00 – 21.30 WIB (PLTS) / 13.30 – 18.00 WIB (Oil & Gas)",
     location: "Online via Google Meet/Zoom & Ruko Bukit Kemuning Blok DD3 No. 02, Batam",
     organizer: "PT Mosha Sinalsal Solusi & Masebi",
