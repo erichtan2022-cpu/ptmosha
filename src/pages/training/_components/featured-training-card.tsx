@@ -131,6 +131,156 @@ export default function FeaturedTrainingCard() {
         </motion.div>
 
         {/* =========================================================================
+            FEATURED HERO BOOTCAMP: SUSTAINABILITY REPORTING (TERBARU - 18 DES 2026)
+            ========================================================================= */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="mb-8 rounded-2xl border-2 border-lime-500/60 hover:border-lime-500 bg-gradient-to-br from-card via-card to-lime-500/5 shadow-xl hover:shadow-2xl transition-all duration-300 overflow-hidden"
+        >
+          <div className="h-2 w-full bg-gradient-to-r from-lime-500 via-emerald-500 to-teal-500" />
+          <div className="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+            {/* Left: Poster / Flyer Preview */}
+            <div className="lg:col-span-4 flex flex-col items-center justify-center">
+              <div
+                onClick={() =>
+                  setPreviewImage({
+                    src: "/images/flyer-sustainability-reporting.jpg",
+                    title: "Brosur Bootcamp Sustainability Reporting",
+                  })
+                }
+                className="relative bg-black/90 p-2 rounded-xl shadow-lg border border-lime-500/30 overflow-hidden cursor-pointer group/img max-w-xs w-full"
+              >
+                <img
+                  src="/images/flyer-sustainability-reporting.jpg"
+                  alt="Bootcamp Sustainability Reporting"
+                  className="w-full h-auto max-h-72 object-contain rounded transition-transform duration-500 group-hover/img:scale-105"
+                />
+                <span className="absolute top-4 right-4 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-black bg-lime-600 text-white shadow-md animate-pulse">
+                  <Sparkles className="size-3.5" /> Bootcamp Terbaru
+                </span>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover/img:opacity-100 transition-opacity flex items-end justify-center p-3">
+                  <span className="text-white text-xs font-semibold drop-shadow flex items-center gap-1">
+                    <Maximize2 className="size-3.5" /> Klik untuk perbesar brosur
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Middle: Details & Silabus */}
+            <div className="lg:col-span-5 space-y-4">
+              <div className="space-y-1.5">
+                <div className="flex flex-wrap items-center gap-2">
+                  <Badge className="bg-lime-600 text-white font-bold text-xs uppercase">
+                    Bootcamp Intensif
+                  </Badge>
+                  <Badge variant="outline" className="border-lime-500/40 text-lime-700 dark:text-lime-400 font-semibold text-xs">
+                    Online Zoom Meeting
+                  </Badge>
+                </div>
+                <h3 className="text-xl sm:text-2xl font-black text-foreground tracking-tight">
+                  BOOTCAMP SUSTAINABILITY REPORTING
+                </h3>
+                <p className="text-xs sm:text-sm text-muted-foreground">
+                  Kuasai penyusunan laporan keberlanjutan standar internasional: Materialitas, Tata Kelola, Kinerja Lingkungan/Sosial/Ekonomi, Pengelolaan Data &amp; Assurance, hingga Anti-Greenwashing.
+                </p>
+              </div>
+
+              {/* Schedule Info Box */}
+              <div className="p-3.5 rounded-xl bg-lime-500/10 border border-lime-500/25 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                <div className="flex items-center gap-2 text-foreground">
+                  <Calendar className="size-4 text-lime-600 dark:text-lime-400 shrink-0" />
+                  <div>
+                    <span className="font-bold block">18 Des 2026 – 23 Jan 2027</span>
+                    <span className="text-[11px] text-muted-foreground">9 Pertemuan (9+ Sesi Live)</span>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2 text-foreground">
+                  <Video className="size-4 text-lime-600 dark:text-lime-400 shrink-0" />
+                  <div>
+                    <span className="font-bold block">Online Zoom Meeting</span>
+                    <span className="text-[11px] text-muted-foreground">Clinic Review &amp; Final Project</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Benefits Chips */}
+              <div className="space-y-1.5">
+                <h5 className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1">
+                  <Award className="size-3.5 text-lime-600" /> Benefit Peserta:
+                </h5>
+                <div className="flex flex-wrap gap-1.5">
+                  <span className="text-[11px] px-2 py-0.5 rounded-md bg-muted border border-border text-foreground">
+                    ✓ E-Sertifikat Kelulusan
+                  </span>
+                  <span className="text-[11px] px-2 py-0.5 rounded-md bg-muted border border-border text-foreground">
+                    ✓ E-Sertifikat Karbon
+                  </span>
+                  <span className="text-[11px] px-2 py-0.5 rounded-md bg-muted border border-border text-foreground">
+                    ✓ Gratis Mini Class Zonaebt
+                  </span>
+                  <span className="text-[11px] px-2 py-0.5 rounded-md bg-muted border border-border text-foreground">
+                    ✓ Recording, Materi &amp; Study Case
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Right: Investment & Register CTA */}
+            <div className="lg:col-span-3 flex flex-col justify-center space-y-4 p-5 rounded-2xl bg-card border-2 border-lime-500/30 text-center sm:text-left">
+              <div>
+                <span className="text-xs uppercase font-bold text-muted-foreground tracking-wider block">
+                  Biaya Investasi
+                </span>
+                <div className="flex items-center gap-2 mt-1">
+                  <span className="text-sm line-through text-rose-500 font-bold">
+                    Rp 5.000.000
+                  </span>
+                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-rose-500/10 text-rose-600 font-extrabold border border-rose-500/20">
+                    Hemat 38%
+                  </span>
+                </div>
+                <span className="text-2xl sm:text-3xl font-black text-lime-600 dark:text-lime-400 block mt-0.5">
+                  Rp 3.100.000
+                </span>
+                <p className="text-[11px] text-muted-foreground mt-1">
+                  Pembayaran via transfer BCA 3262681995 a.n PT Mosha Sinalsal Solusi
+                </p>
+              </div>
+
+              <div className="space-y-2 pt-2 border-t border-border">
+                <Button
+                  asChild
+                  className="w-full bg-lime-600 hover:bg-lime-700 text-white font-extrabold text-sm h-11 shadow-lg cursor-pointer"
+                >
+                  <Link to="/pendaftaran-sustainability-reporting">
+                    <CreditCard className="size-4 mr-2" />
+                    Daftar Sekarang
+                  </Link>
+                </Button>
+
+                <a
+                  href="https://wa.me/62822268195332?text=Halo%20Admin%20PT%20Mosha,%20saya%20tertarik%20dengan%20Bootcamp%20Sustainability%20Reporting%20(18%20Des%202026%20-%2023%20Jan%202027)"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block"
+                >
+                  <Button
+                    variant="outline"
+                    className="w-full border-lime-600/40 text-lime-700 dark:text-lime-400 hover:bg-lime-50 dark:hover:bg-lime-950/30 text-xs font-semibold h-9 cursor-pointer"
+                  >
+                    <MessageCircle className="size-3.5 mr-1.5 text-lime-600" />
+                    Tanya via WhatsApp
+                  </Button>
+                </a>
+              </div>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* =========================================================================
             FEATURED HERO BOOTCAMP: CORPORATE ESG STRATEGY & SUSTAINABILITY MANAGEMENT
             ========================================================================= */}
         <motion.div

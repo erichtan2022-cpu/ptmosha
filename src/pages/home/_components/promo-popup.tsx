@@ -29,6 +29,28 @@ interface PromoBanner {
 
 const PROMO_BANNERS: PromoBanner[] = [
   {
+    id: "sustainability-reporting",
+    trainingId: "sustainability-reporting",
+    title: "Bootcamp Sustainability Reporting (9 Pertemuan Live & Intensif)",
+    category: "ESG & Sustainability",
+    flyerImage: "/images/flyer-sustainability-reporting.jpg",
+    schedule: "18 Des 2026 – 23 Jan 2027",
+    time: "9 Pertemuan · Online Zoom",
+    mode: "Online Zoom Meeting",
+    fee: "Rp 3.100.000",
+    badgeText: "Bootcamp Terbaru",
+    themeColor: {
+      badgeBg: "bg-lime-600",
+      border: "border-lime-500/25",
+      bgSoft: "bg-lime-500/10",
+      text: "text-lime-700 dark:text-lime-400",
+      btn: "bg-lime-600 hover:bg-lime-700",
+    },
+    registerLink: "/pendaftaran-sustainability-reporting",
+    waLink:
+      "https://wa.me/62822268195332?text=Halo%20PT%20Mosha%20Sinalsal%20Solusi,%20saya%20ingin%20mendaftar%20Bootcamp%20Sustainability%20Reporting%20(18%20Des%202026%20-%2023%20Jan%202027)%20Rp%203.100.000",
+  },
+  {
     id: "plts-commissioning",
     trainingId: "plts-commissioning",
     title: "Pelatihan Profesional: Pengenalan, Desain & Commissioning PLTS (Sistem Pembangkit Listrik Tenaga Surya)",

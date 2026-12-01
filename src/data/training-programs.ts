@@ -36,6 +36,57 @@ export const BANK_ACCOUNT_DETAILS = {
 
 export const AVAILABLE_TRAININGS: TrainingOption[] = [
   {
+    id: "sustainability-reporting",
+    name: "BOOTCAMP SUSTAINABILITY REPORTING - Rp 3.100.000",
+    shortTitle: "Bootcamp Sustainability Reporting",
+    category: "ESG & Sustainability",
+    fee: 3100000,
+    feeFormatted: "Rp 3.100.000",
+    originalFee: 5000000,
+    originalFeeFormatted: "Rp 5.000.000",
+    feeWords: "Tiga Juta Seratus Ribu Rupiah",
+    schedule: "18 Desember 2026 s.d. 23 Januari 2027 (9 pertemuan)",
+    time: "9+ Sesi Live & Intensif",
+    location: "Online Zoom Meeting",
+    mode: "Online",
+    organizer: "PT Mosha Sinalsal Solusi & Zonaebt",
+    paymentDeadline: "17 Desember 2026",
+    description: "Tingkatkan karir profesional Anda dengan Bootcamp Sustainability Reporting (9 pertemuan intensif via Online Zoom Meeting). Membahas fondasi standar, materialitas, tata kelola, kinerja lingkungan/sosial/ekonomi, pengendalian internal & assurance, penulisan laporan anti-greenwashing, hingga final project.",
+    badge: "Bootcamp Intensif",
+    image: "/images/flyer-sustainability-reporting.jpg",
+    meetUrl: "https://zoom.us/j/ptmosha-bootcamp-sr",
+    meetInfo: "18 Des 2026 – 23 Jan 2027 (9 Pertemuan) · Online Zoom Meeting",
+    syllabus: [
+      "Fondasi Sustainability Reporting & Lanskap Standar",
+      "Materialitas & Keterlibatan Pemangku Kepentingan",
+      "Tata Kelola, Strategi & Kerangka Laporan",
+      "Kinerja Lingkungan: Energi, Emisi & Iklim",
+      "Kinerja Sosial & Ekonomi",
+      "Pengelolaan Data, Pengendalian Internal & Assurance",
+      "Penulisan Laporan, Storytelling & Anti-Greenwashing",
+      "Clinic Review Draft, Finalisasi & Komunikasi Laporan",
+      "Presentasi Final Project & Penutupan",
+    ],
+    benefits: [
+      "E Sertifikat kelulusan",
+      "Gratis mini class Zonaebt",
+      "E Sertifikat karbon",
+      "Mentor berpengalaman",
+      "Recording & Materi",
+      "Study case",
+      "Group diskusi bareng mentor",
+    ],
+    slugAliases: [
+      "sustainability-reporting",
+      "bootcamp-sustainability-reporting",
+      "bootcamp-sr",
+      "sr",
+      "pendaftaran-sustainability-reporting",
+      "pendaftaran-bootcamp-sustainability-reporting",
+      "pendaftaran-bootcamp-sr",
+    ],
+  },
+  {
     id: "corporate-esg-strategy",
     name: "BOOTCAMP CORPORATE ESG STRATEGY & SUSTAINABILITY MANAGEMENT - Rp 3.100.000",
     shortTitle: "Corporate ESG Strategy & Sustainability Management Bootcamp",
@@ -396,6 +447,9 @@ export function findTrainingBySlug(slugOrPath?: string | null): TrainingOption |
   if (byAlias) return byAlias;
 
   // 3. Substring / Keyword matching (e.g. contains "esg", "homer", "plts", "piping", "electrical", "oil")
+  if (cleaned.includes("reporting") || cleaned.includes("bootcamp-sr") || cleaned === "sr") {
+    return AVAILABLE_TRAININGS.find((t) => t.id === "sustainability-reporting");
+  }
   if (cleaned.includes("statistic") || cleaned.includes("stats") || cleaned.includes("minitab")) {
     return AVAILABLE_TRAININGS.find((t) => t.id === "basic-statistics-for-industries");
   }
