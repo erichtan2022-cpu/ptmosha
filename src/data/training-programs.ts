@@ -49,7 +49,7 @@ export const AVAILABLE_TRAININGS: TrainingOption[] = [
     time: "9+ Sesi Live & Intensif",
     location: "Online Zoom Meeting",
     mode: "Online",
-    organizer: "PT Mosha Sinalsal Solusi & Zonaebt",
+    organizer: "PT Mosha Sinalsal Solusi, Zonaebt & Masebi",
     paymentDeadline: "17 Desember 2026",
     description: "Tingkatkan karir profesional Anda dengan Bootcamp Sustainability Reporting (9 pertemuan intensif via Online Zoom Meeting). Membahas fondasi standar, materialitas, tata kelola, kinerja lingkungan/sosial/ekonomi, pengendalian internal & assurance, penulisan laporan anti-greenwashing, hingga final project.",
     badge: "Bootcamp Intensif",
