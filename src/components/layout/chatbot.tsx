@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from "react";
+import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "motion/react";
 import {
   Bot,
@@ -142,6 +143,47 @@ export default function ChatbotWidget() {
     }
   }, [isOpen, messages, isTyping]);
 
+  const isDirectTrainingInfoQuery = (msg: string) => {
+    const q = msg.toLowerCase().trim();
+    return (
+      q.includes("jadwal") ||
+      q.includes("jam") ||
+      q.includes("terbaru") ||
+      q.includes("terdekat") ||
+      q.includes("agenda") ||
+      q.includes("akan datang") ||
+      q.includes("upcoming") ||
+      q.includes("sustainability") ||
+      q.includes("reporting") ||
+      q.includes("esg") ||
+      q.includes("zonaebt") ||
+      q.includes("statistik") ||
+      q.includes("statistic") ||
+      q.includes("minitab") ||
+      q.includes("plts") ||
+      q.includes("homer") ||
+      q.includes("semua pelatihan") ||
+      q.includes("daftar pelatihan") ||
+      q.includes("daftar training") ||
+      q.includes("katalog") ||
+      q.includes("list training") ||
+      q.includes("biaya") ||
+      q.includes("harga")
+    );
+  };
+
+  const hasStaleConvexSchedule = (replyText: string) => {
+    const lower = replyText.toLowerCase();
+    return (
+      lower.includes("17 oktober 2026") ||
+      lower.includes("17 okt 2026") ||
+      lower.includes("rp 250.000") ||
+      lower.includes("26 – 27 september 2026") ||
+      lower.includes("26-27 september 2026") ||
+      lower.includes("3 pelatihan utama yang akan datang")
+    );
+  };
+
   const handleSendMessage = async (textToSend?: string) => {
     const messageText = (textToSend || input).trim();
     if (!messageText || isTyping) return;
@@ -160,6 +202,23 @@ export default function ChatbotWidget() {
     if (!textToSend) setInput("");
     setIsTyping(true);
 
+    // For direct upcoming schedule, program info, catalog, or pricing queries, serve verified up-to-date website data immediately
+    if (isDirectTrainingInfoQuery(messageText)) {
+      const smartReply = generateSmartConsultantResponse(messageText, userProfile, setUserProfile);
+      const botMsg: ChatMessage = {
+        id: `bot-${Date.now()}`,
+        sender: "bot",
+        text: smartReply.text,
+        timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+        recommendations: smartReply.recommendations && smartReply.recommendations.length > 0 ? smartReply.recommendations : undefined,
+        options: smartReply.options,
+        actionLink: smartReply.actionLink,
+      };
+      setMessages((prev) => [...prev, botMsg]);
+      setIsTyping(false);
+      return;
+    }
+
     try {
       // Attempt Convex Backend Action with a 25s strict timeout
       // (Convex needs time: save to DB → fetch history → call OpenRouter AI → save response)
@@ -170,6 +229,24 @@ export default function ChatbotWidget() {
         }),
         25000
       );
+
+      // Guard against stale backend schedules if Convex Cloud hasn't been re-deployed yet
+      if (hasStaleConvexSchedule(result.text)) {
+        const smartReply = generateSmartConsultantResponse(messageText, userProfile, setUserProfile);
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: `bot-${Date.now()}`,
+            sender: "bot",
+            text: smartReply.text,
+            timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+            recommendations: smartReply.recommendations && smartReply.recommendations.length > 0 ? smartReply.recommendations : undefined,
+            options: smartReply.options,
+            actionLink: smartReply.actionLink,
+          },
+        ]);
+        return;
+      }
 
       // Bot message from Convex
       const botMsg: ChatMessage = {
@@ -376,18 +453,32 @@ export default function ChatbotWidget() {
 
                       {/* Action Button Link */}
                       {msg.actionLink && (
-                        <a
-                          href={msg.actionLink.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="mt-3 flex items-center justify-between gap-2 px-3 py-2 bg-[#25D366] hover:bg-[#1ebe57] text-white font-medium rounded-lg text-xs transition-colors shadow-xs"
-                        >
-                          <span className="flex items-center gap-1.5">
-                            <PhoneCall className="size-3.5" />
-                            {msg.actionLink.label}
-                          </span>
-                          <ChevronRight className="size-3.5" />
-                        </a>
+                        msg.actionLink.url.startsWith("/") ? (
+                          <Link
+                            to={msg.actionLink.url}
+                            onClick={() => setIsOpen(false)}
+                            className="mt-3 flex items-center justify-between gap-2 px-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-medium rounded-lg text-xs transition-colors shadow-xs"
+                          >
+                            <span className="flex items-center gap-1.5">
+                              <ExternalLink className="size-3.5" />
+                              {msg.actionLink.label}
+                            </span>
+                            <ChevronRight className="size-3.5" />
+                          </Link>
+                        ) : (
+                          <a
+                            href={msg.actionLink.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="mt-3 flex items-center justify-between gap-2 px-3 py-2 bg-[#25D366] hover:bg-[#1ebe57] text-white font-medium rounded-lg text-xs transition-colors shadow-xs"
+                          >
+                            <span className="flex items-center gap-1.5">
+                              <PhoneCall className="size-3.5" />
+                              {msg.actionLink.label}
+                            </span>
+                            <ChevronRight className="size-3.5" />
+                          </a>
+                        )
                       )}
 
                       <span className="block text-[9px] text-muted-foreground mt-1.5 text-right">
@@ -578,10 +669,22 @@ function parseFormattedText(text: string) {
     if (part.startsWith("[") && part.includes("](")) {
       const match = part.match(/\[(.*?)\]\((.*?)\)/);
       if (match) {
+        const href = match[2];
+        if (href.startsWith("/")) {
+          return (
+            <Link
+              key={index}
+              to={href}
+              className="text-emerald-600 dark:text-emerald-400 underline font-semibold hover:opacity-80"
+            >
+              {match[1]}
+            </Link>
+          );
+        }
         return (
           <a
             key={index}
-            href={match[2]}
+            href={href}
             target="_blank"
             rel="noopener noreferrer"
             className="text-emerald-600 dark:text-emerald-400 underline font-semibold hover:opacity-80"
@@ -745,12 +848,11 @@ function generateSmartConsultantResponse(
   if (text.includes("homer") || text.includes("homer pro") || text.includes("hybrid") || text.includes("simulasi plts")) {
     return {
       text:
-        "🆕 **Pelatihan Terbaru: HOMER PRO – Desain, Simulasi & Analisis PLTS Hybrid Menggunakan HOMER Pro**\n\n" +
-        "Diselenggarakan oleh **PT Mosha Sinalsal Solusi & Masebi** secara Online via Google Meet.\n\n" +
-        "• 🗓️ **Hari & Tanggal**: Minggu, 1 November 2026\n" +
-        "• ⏰ **Waktu**: 18.00 – 21.30 WIB\n" +
+        "🖥️ **Training HOMER PRO – Desain, Simulasi & Analisis PLTS Hybrid Menggunakan HOMER Pro**\n\n" +
+        "Diselenggarakan oleh **PT Mosha Sinalsal Solusi & Masebi** secara Online via Google Meet *(Tersedia Batch Reguler / In-House / Rekaman)*.\n\n" +
+        "• ⏰ **Durasi**: 18.00 – 21.30 WIB\n" +
         "• 💻 **Platform**: Online via Google Meet\n" +
-        "• 💰 **Biaya**: Rp 300.000 (batas pembayaran: 31 Oktober 2026)\n" +
+        "• 💰 **Biaya**: **Rp 300.000**\n" +
         "• ⚡ **Topik Bahasan Utama**:\n" +
         "  1. Pengenalan Software HOMER Pro & Antarmuka\n" +
         "  2. Input Data Lokasi, Sumber Energi & Beban\n" +
@@ -758,13 +860,13 @@ function generateSmartConsultantResponse(
         "  4. Simulasi & Optimasi Sistem PLTS Hybrid\n" +
         "  5. Analisis Kelayakan Teknis & Ekonomis (NPC, COE, ROI)\n" +
         "  6. Interpretasi Hasil Simulasi & Laporan Output\n" +
-        "• 🎁 **Benefit**: Softcopy Modul, Sertifikat dari PT Mosha & Masebi, Rekaman Video Training, Akses File HOMER Pro Contoh Project, Bergabung Grup Komunitas PLTS, Peluang Kerjasama Bisnis.\n\n" +
-        "📝 Formulir pendaftaran: /pendaftaran?training=homer-pro\n" +
+        "• 🎁 **Benefit**: Softcopy Modul, Sertifikat dari PT Mosha & Masebi, Rekaman Video Training, Akses File HOMER Pro Contoh Project, Bergabung Grup Komunitas PLTS.\n\n" +
+        "📝 Formulir pendaftaran: [/pendaftaran-homer-pro](/pendaftaran-homer-pro)\n" +
         "📞 WhatsApp Pendaftaran: 0822268195332 / 082392907198",
-      options: ["📝 Daftar HOMER Pro (1 Nov)", "💬 Chat WA Admin", "❓ Apa Beda HOMER Pro & PLTS Biasa?"],
+      options: ["📝 Daftar HOMER Pro", "☀️ Info Training PLTS", "📅 Training yang akan datang"],
       actionLink: {
         label: "Buka Form Daftar HOMER Pro",
-        url: "/pendaftaran?training=homer-pro",
+        url: "/pendaftaran-homer-pro",
       },
     };
   }
