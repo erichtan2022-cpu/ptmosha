@@ -66,7 +66,7 @@ export const COMPANY_PROFILE_DATA = {
       id: "plts-commissioning",
       topic: "Pengenalan, Desain & Commissioning PLTS (Sistem Pembangkit Listrik Tenaga Surya)",
       type: "Online (Google Meet / Zoom)",
-      date: "Minggu, 06 Desember 2026 (Batch Reguler / Tersedia Batch Berikutnya)",
+      date: "Minggu, 13 Desember 2026",
       time: "18.30 – 21.30 WIB",
       fee: "Rp 300.000",
       organizer: "PT Mosha Sinalsal Solusi & Masebi",

@@ -769,7 +769,7 @@ function generateSmartConsultantResponse(
         "• 🏢 **Penyelenggara**: PT Mosha, Zonaebt & Masebi\n" +
         "• 📝 **Daftar**: [/pendaftaran-sustainability-reporting](/pendaftaran-sustainability-reporting)\n\n" +
         "☀️ **2. [ONLINE] Pengenalan, Desain & Commissioning PLTS**\n" +
-        "• 🗓️ **Jadwal**: Batch Desember (06 Des 2026) / Pendaftaran Batch Berikutnya\n" +
+        "• 🗓️ **Jadwal**: Minggu, 13 Desember 2026\n" +
         "• ⏰ **Waktu**: 18.30 – 21.30 WIB (Google Meet / Zoom)\n" +
         "• 💰 **Biaya**: **Rp 300.000**\n" +
         "• 📝 **Daftar**: [/pendaftaran-plts-commissioning](/pendaftaran-plts-commissioning)\n\n" +
@@ -877,7 +877,7 @@ function generateSmartConsultantResponse(
       text:
         "☀️ **Pelatihan Profesional: Pengenalan, Desain & Commissioning PLTS (Sistem Pembangkit Listrik Tenaga Surya)**\n\n" +
         "Diselenggarakan oleh **PT Mosha Sinalsal Solusi & Masebi** secara Online via Google Meet / Zoom.\n\n" +
-        "• 🗓️ **Hari & Tanggal**: Minggu, 06 Desember 2026\n" +
+        "• 🗓️ **Hari & Tanggal**: Minggu, 13 Desember 2026\n" +
         "• ⏰ **Waktu**: 18.30 – 21.30 WIB\n" +
         "• 💻 **Platform**: Online via Google Meet / Zoom\n" +
         "• ⚡ **Topik Bahasan Utama**:\n" +

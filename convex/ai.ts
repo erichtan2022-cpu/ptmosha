@@ -37,7 +37,7 @@ YOUR MANDATE:
    B. [ONLINE] "Pengenalan, Desain & Commissioning PLTS (Sistem Pembangkit Listrik Tenaga Surya)"
       • Penyelenggara: PT Mosha Sinalsal Solusi & Masyarakat Sistem Energi Berkelanjutan Indonesia (Masebi - www.masebi.org)
       • Mode: Online via Google Meet / Zoom
-      • Jadwal Batch Terakhir / Reguler: Minggu, 06 Desember 2026 | 18.30 – 21.30 WIB (Tersedia pendaftaran batch selanjutnya & akses materi)
+      • Jadwal: Minggu, 13 Desember 2026 | 18.30 – 21.30 WIB (Batas bayar: 12 Desember 2026)
       • Biaya Training: Rp 300.000 (Tiga Ratus Ribu Rupiah)
       • Topik: Panel Surya Utama, Inverter Hibrida Cerdas, Baterai Terintegrasi, Distribusi DC, Smart Metering, Desain & Commissioning PLTS.
       • Link Formulir Pendaftaran & Bayar: https://moshassolusi.com/pendaftaran-plts-commissioning (/pendaftaran-plts-commissioning) | WA Admin: 082268195332 / 082392907198
@@ -184,7 +184,7 @@ PELATIHAN TERDEKAT / YANG AKAN DATANG (UPCOMING - OPEN REGISTRATION):
 2. [ONLINE] Pengenalan, Desain & Commissioning PLTS (Sistem Pembangkit Listrik Tenaga Surya)
    • Penyelenggara: PT Mosha Sinalsal Solusi & Masebi
    • Format: Online via Google Meet / Zoom
-   • Jadwal Batch: Minggu, 06 Desember 2026 | 18.30 – 21.30 WIB (Tersedia info batch berikutnya & rekaman via admin)
+   • Jadwal: Minggu, 13 Desember 2026 | 18.30 – 21.30 WIB (Batas bayar: 12 Desember 2026)
    • Biaya: Rp 300.000
    • Tautan Pendaftaran: https://moshassolusi.com/pendaftaran-plts-commissioning (/pendaftaran-plts-commissioning)
 
@@ -255,7 +255,7 @@ ${JSON.stringify(currentProfile, null, 2)}
           `Saya **Mosha AI Assistant**, siap membantu mencarikan pelatihan & sertifikasi yang paling cocok untuk Anda.\n\n` +
           `Program pelatihan unggulan terdekat yang sedang dibuka:\n` +
           `1. 🌱 **Bootcamp Sustainability Reporting** (Online Zoom, 18 Des 2026 – 23 Jan 2027, 9 Pertemuan)\n` +
-          `2. ☀️ **Pengenalan, Desain & Commissioning PLTS** (Online Zoom/Meet, Batch Desember & Reguler)\n` +
+          `2. ☀️ **Pengenalan, Desain & Commissioning PLTS** (Online Zoom/Meet, Minggu, 13 Des 2026)\n` +
           `3. 📊 **Basic Statistics For Industries (SPC & Minitab)** (Offline Batam)\n` +
           `4. ⚙️ **Commissioning Fasilitas Oil & Gas & Pembangkit Listrik** (Online & Offline Batam)\n\n` +
           `Silakan tanyakan detail jadwal, biaya, atau ceritakan latar belakang Anda untuk rekomendasi!`
@@ -304,7 +304,7 @@ ${JSON.stringify(currentProfile, null, 2)}
           `• **Materi:** 9 Modul (Fondasi Standar, Materialitas, Tata Kelola, Kinerja Lingkungan/Sosial/Ekonomi, Data & Assurance, Anti-Greenwashing, Clinic Review & Final Project)\n` +
           `• **Pendaftaran:** [Daftar Sekarang](/pendaftaran-sustainability-reporting) | WA: 082268195332\n\n` +
           `☀️ **2. [ONLINE] Pengenalan, Desain & Commissioning PLTS**\n` +
-          `• **Jadwal:** Batch Desember (06 Des 2026) & Pendaftaran Batch Berikutnya | 18.30 – 21.30 WIB\n` +
+          `• **Jadwal:** Minggu, 13 Desember 2026 | 18.30 – 21.30 WIB\n` +
           `• **Mode:** Online via Google Meet / Zoom\n` +
           `• **Biaya:** **Rp 300.000**\n` +
           `• **Pendaftaran:** [Daftar PLTS](/pendaftaran-plts-commissioning)\n\n` +
@@ -361,7 +361,7 @@ ${JSON.stringify(currentProfile, null, 2)}
         return (
           `Untuk bidang **PLTS (Pembangkit Listrik Tenaga Surya)**, tersedia 2 program unggulan:\n\n` +
           `☀️ **1. Pengenalan, Desain & Commissioning PLTS** (PT Mosha & Masebi)\n` +
-          `• **Jadwal:** Batch Desember (06 Desember 2026) / Pendaftaran Batch Reguler berikutnya | 18.30 – 21.30 WIB\n` +
+          `• **Jadwal:** Minggu, 13 Desember 2026 | 18.30 – 21.30 WIB\n` +
           `• **Format & Biaya:** Online via Google Meet / Zoom — **Rp 300.000**\n` +
           `• **Form Pendaftaran:** [Daftar PLTS Commissioning](/pendaftaran-plts-commissioning)\n\n` +
           `🖥️ **2. HOMER PRO – Desain, Simulasi & Analisis PLTS Hybrid**\n` +

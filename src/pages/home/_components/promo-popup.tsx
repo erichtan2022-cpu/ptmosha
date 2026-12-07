@@ -56,7 +56,7 @@ const PROMO_BANNERS: PromoBanner[] = [
     title: "Pelatihan Profesional: Pengenalan, Desain & Commissioning PLTS (Sistem Pembangkit Listrik Tenaga Surya)",
     category: "Renewable Energy (PLTS)",
     flyerImage: "/images/plts-commissioning-training.jpg",
-    schedule: "Minggu, 06 Des 2026",
+    schedule: "Minggu, 13 Des 2026",
     time: "18.30 – 21.30 WIB",
     mode: "Online via Google Meet / Zoom",
     fee: "Rp 300.000",
@@ -70,7 +70,7 @@ const PROMO_BANNERS: PromoBanner[] = [
     },
     registerLink: "/pendaftaran?training=plts-commissioning",
     waLink:
-      "https://wa.me/62822268195332?text=Halo%20PT%20Mosha%20Sinalsal%20Solusi,%20saya%20ingin%20mendaftar%20Pelatihan%20Pengenalan,%20Desain%20%26%20Commissioning%20PLTS%2006%20Desember%202026%20Rp%20300.000",
+      "https://wa.me/62822268195332?text=Halo%20PT%20Mosha%20Sinalsal%20Solusi,%20saya%20ingin%20mendaftar%20Pelatihan%20Pengenalan,%20Desain%20%26%20Commissioning%20PLTS%2013%20Desember%202026%20Rp%20300.000",
   },
   {
     id: "basic-statistics",
