@@ -54,16 +54,17 @@ const WHATSAPP_TRAINING_NUMBER_2 = "6282392907198";
 const WHATSAPP_TRAINING_URL = `https://wa.me/${WHATSAPP_TRAINING_NUMBER}?text=${encodeURIComponent(
   "Halo Admin Training PT Mosha, saya ingin berkonsultasi mengenai pendaftaran pelatihan."
 )}`;
-const REGISTRATION_LINK_PLTS = "https://bit.ly/3T6EePy";
-const REGISTRATION_LINK_OIL_GAS = "https://bit.ly/4cz9xct";
-const REGISTRATION_LINK = "https://bit.ly/3T6EePy";
+const REGISTRATION_LINK_PLTS = "/pendaftaran-plts-commissioning";
+const REGISTRATION_LINK_OIL_GAS = "/pendaftaran-commissioning-oil-gas-pembangkit-online";
+const REGISTRATION_LINK_SR = "/pendaftaran-sustainability-reporting";
+const REGISTRATION_LINK = "/pendaftaran";
 
 const QUICK_ACTIONS = [
+  "📅 Training yang akan datang",
+  "🌱 Bootcamp Sustainability Reporting",
+  "☀️ Info Training PLTS",
   "🎓 Cari pelatihan yang cocok",
-  "📚 Lihat semua pelatihan",
-  "💼 Pelatihan untuk karier saya",
   "📜 Cari sertifikasi BNSP / KEBTKE",
-  "❓ Tanya jam & jadwal terdekat",
 ];
 
 // Helper: Wrap a Promise with a strict timeout so UI never hangs indefinitely
@@ -621,31 +622,25 @@ function generateSmartConsultantResponse(
   // 1a. Comparison / Difference between active trainings
   if (
     (text.includes("beda") || text.includes("perbedaan") || text.includes("banding") || text.includes("compare")) &&
-    (text.includes("plts") || text.includes("oil") || text.includes("gas") || text.includes("homer") || text.includes("training") || text.includes("pelatihan") || text.includes("kursus"))
+    (text.includes("plts") || text.includes("oil") || text.includes("gas") || text.includes("homer") || text.includes("esg") || text.includes("sustainability") || text.includes("training") || text.includes("pelatihan") || text.includes("kursus"))
   ) {
     return {
       text:
-        "🔍 **Perbandingan 3 Program Pelatihan Unggulan PT Mosha:**\n\n" +
-        "🆕 **1. HOMER PRO – Desain, Simulasi & Analisis PLTS Hybrid (TERBARU - Online)**\n" +
-        "• **Fokus**: Software HOMER Pro untuk desain, simulasi & analisis ekonomi sistem PLTS Hybrid (Panel, Baterai, Genset, NPC, COE, ROI).\n" +
-        "• **Metode**: **Online via Google Meet** (dari seluruh Indonesia).\n" +
-        "• **Jadwal**: Minggu, 1 November 2026 | 18.00 – 21.30 WIB | Biaya: **Rp 300.000**\n" +
-        "• **Pendaftaran**: /pendaftaran?training=homer-pro | WA: 0822268195332 / 082392907198\n\n" +
-        "☀️ **2. Pengenalan, Desain & Commissioning PLTS (Online)**\n" +
-        "• **Fokus**: Sistem Energi Terbarukan & Tenaga Surya (Modul PV, Inverter Hibrida, Baterai, Distribusi DC, Desain & Commissioning PLTS).\n" +
-        "• **Metode**: **Online via Google Meet / Zoom** (dari seluruh Indonesia).\n" +
-        "• **Jadwal**: Minggu, 06 Desember 2026 | 18.30 – 21.30 WIB | Biaya: **Rp 300.000**\n" +
-        "• **Pendaftaran**: [bit.ly/3T6EePy](https://bit.ly/3T6EePy) | WA: 0822268195332 / 082392907198\n\n" +
-        "⚙️ **3. Commissioning Fasilitas Oil & Gas & Pembangkit Listrik (Tatap Muka Batam)**\n" +
-        "• **Fokus**: Fasilitas industri Migas & Pembangkit Listrik konvensional (10 Modul: P&ID Markup, Mechanical Completion, ITR, Vendor Support, Piping, E&I, Hydrocarbon Startup, Handover).\n" +
-        "• **Metode**: **Offline Tatap Muka di Batam** (Ruko Bukit Kemuning Blok DD3 No. 02, Batam).\n" +
-        "• **Jadwal**: 26 – 27 September 2026 (Sabtu & Minggu) | 13.30 – 18.00 WIB | Biaya: **Rp 1.500.000**\n" +
-        "• **Pendaftaran**: [bit.ly/4cz9xct](https://bit.ly/4cz9xct) | WA: 082268195332\n\n" +
-        "💡 **Rekomendasi**: Pilih **HOMER Pro** jika ingin kuasai software simulasi PLTS Hybrid, pilih **PLTS** untuk dasar energi surya online, atau pilih **Oil & Gas** untuk commissioning industri migas tatap muka di Batam!",
-      options: ["🆕 Daftar HOMER Pro (1 Nov)", "☀️ Daftar PLTS Online", "⚙️ Daftar Oil & Gas Batam", "💬 Hubungi WA Admin"],
+        "🔍 **Perbandingan Program Pelatihan Unggulan PT Mosha:**\n\n" +
+        "🌱 **1. Bootcamp Sustainability Reporting (TERDEKAT: 18 Des 2026 – 23 Jan 2027)**\n" +
+        "• **Fokus**: Penyusunan Laporan Keberlanjutan standar industri (9 Modul: Materialitas, Tata Kelola, Emisi/Iklim, Data & Assurance, Anti-Greenwashing, Clinic Review & Final Project).\n" +
+        "• **Metode & Biaya**: **Online Zoom Meeting** (9 Pertemuan) | **Rp 3.100.000** (Promo dari Rp 5 Juta).\n\n" +
+        "☀️ **2. Pengenalan, Desain & Commissioning PLTS vs HOMER Pro**\n" +
+        "• **PLTS Commissioning**: Pengenalan, komponen PV/Inverter/Baterai, desain & pengujian PLTS (**Rp 300.000** | Online).\n" +
+        "• **HOMER PRO**: Simulasi & analisis ekonomi PLTS Hybrid memakai software HOMER Pro (**Rp 300.000** | Online).\n\n" +
+        "📊 **3. Basic Statistics For Industries & Commissioning Oil & Gas**\n" +
+        "• **Basic Statistics**: SPC & Minitab untuk QA/QC industri (**Rp 600.000** | Offline Batam).\n" +
+        "• **Commissioning Oil & Gas**: Precommissioning, P&ID Markup, ITR, Hydrocarbon Startup (Online **Rp 500rb–600rb** | Offline Batam **Rp 1,5 Juta**).\n\n" +
+        "💡 **Rekomendasi**: Pilih **Bootcamp Sustainability Reporting** untuk jadwal terdekat di Desember 2026 – Januari 2027, atau pilih **PLTS / Oil & Gas** sesuai minat teknis Anda!",
+      options: ["🌱 Daftar Sustainability Reporting", "☀️ Info Training PLTS", "📊 Info Basic Statistics", "⚙️ Info Oil & Gas Batam"],
       actionLink: {
-        label: "Daftar Training HOMER Pro (Terbaru)",
-        url: "/pendaftaran?training=homer-pro",
+        label: "Daftar Bootcamp Sustainability Reporting (Terdekat)",
+        url: REGISTRATION_LINK_SR,
       },
     };
   }
@@ -657,34 +652,91 @@ function generateSmartConsultantResponse(
     text.includes("kapan") ||
     text.includes("terbaru") ||
     text.includes("terdekat") ||
-    text.includes("agenda")
+    text.includes("agenda") ||
+    text.includes("akan datang") ||
+    text.includes("upcoming")
   ) {
     return {
       text:
-        "📅 **Jadwal & Program Pelatihan Unggulan Terdekat di PT Mosha:**\n\n" +
-        "🔥 **1. [TERBARU - ONLINE] Commissioning Fasilitas Oil & Gas dan Pembangkit Listrik**\n" +
-        "• 🗓️ **Jadwal**: Jumat, 13 November 2026\n" +
-        "• ⏰ **Waktu**: 18.00 – 22.00 WIB\n" +
-        "• 💻 **Media**: Online Training Lewat Google Meet\n" +
-        "• 💰 **Biaya**: Rp 600.000 (batas bayar: 12 Nov 2026)\n" +
-        "• 📚 **Materi**: 7 Topik Bahasan (Precommissioning, Markup P&ID, Strategi Commissioning, Mechanical Completion, System Prioritas, Hydrocarbon, Handover)\n" +
-        "• 📝 **Daftar**: /pendaftaran?training=commissioning-oil-gas-pembangkit-online\n\n" +
-        "🆕 **2. [ONLINE] HOMER PRO – Desain, Simulasi & Analisis PLTS Hybrid**\n" +
-        "• 🗓️ **Jadwal**: Minggu, 1 November 2026\n" +
-        "• ⏰ **Waktu**: 18.00 – 21.30 WIB\n" +
-        "• 💻 **Media**: Online via Google Meet\n" +
-        "• 💰 **Biaya**: Rp 300.000\n" +
-        "• 📝 **Daftar**: /pendaftaran?training=homer-pro\n\n" +
-        "⚙️ **3. [OFFLINE BATAM] Commissioning Fasilitas Oil & Gas & Pembangkit Listrik**\n" +
-        "• 🗓️ **Jadwal**: 26 – 27 September 2026 (Sabtu & Minggu)\n" +
-        "• ⏰ **Waktu**: 13.30 – 18.00 WIB\n" +
+        "📅 **Daftar Training yang Akan Datang & Program Unggulan PT Mosha:**\n\n" +
+        "🔥 **1. [TERDEKAT - ONLINE] BOOTCAMP SUSTAINABILITY REPORTING**\n" +
+        "• 🗓️ **Jadwal**: 18 Desember 2026 s.d. 23 Januari 2027 (9 Pertemuan)\n" +
+        "• ⏰ **Sesi**: 9+ Sesi Live & Intensif (Online Zoom Meeting)\n" +
+        "• 💰 **Biaya**: **Rp 3.100.000** *(Promo dari Rp 5.000.000 — Batas bayar 17 Des 2026)*\n" +
+        "• 🏢 **Penyelenggara**: PT Mosha, Zonaebt & Masebi\n" +
+        "• 📝 **Daftar**: [/pendaftaran-sustainability-reporting](/pendaftaran-sustainability-reporting)\n\n" +
+        "☀️ **2. [ONLINE] Pengenalan, Desain & Commissioning PLTS**\n" +
+        "• 🗓️ **Jadwal**: Batch Desember (06 Des 2026) / Pendaftaran Batch Berikutnya\n" +
+        "• ⏰ **Waktu**: 18.30 – 21.30 WIB (Google Meet / Zoom)\n" +
+        "• 💰 **Biaya**: **Rp 300.000**\n" +
+        "• 📝 **Daftar**: [/pendaftaran-plts-commissioning](/pendaftaran-plts-commissioning)\n\n" +
+        "📊 **3. [OFFLINE BATAM] Basic Statistics For Industries (SPC & Minitab)**\n" +
         "• 📍 **Lokasi**: Ruko Bukit Kemuning Blok DD3 No. 02, Batam\n" +
-        "• 💰 **Biaya**: Rp 1.500.000\n\n" +
+        "• 💰 **Biaya**: **Rp 600.000** *(Tersedia Batch Reguler & In-House)*\n" +
+        "• 📝 **Daftar**: [/pendaftaran-basic-statistics-for-industries](/pendaftaran-basic-statistics-for-industries)\n\n" +
+        "⚙️ **4. [ONLINE & OFFLINE BATAM] Commissioning Oil & Gas & Pembangkit Listrik**\n" +
+        "• 💰 **Biaya**: Online **Rp 500rb–600rb** | Offline Batam **Rp 1.500.000**\n" +
+        "• 📝 **Daftar**: [/pendaftaran-commissioning-oil-gas-pembangkit-online](/pendaftaran-commissioning-oil-gas-pembangkit-online)\n\n" +
         "Pelatihan mana yang ingin Anda ikuti?",
-      options: ["🔥 Daftar Commissioning Online (13 Nov)", "🆕 Daftar HOMER Pro (1 Nov)", "⚙️ Daftar Oil & Gas Batam", "💬 WA Admin"],
+      options: [
+        "🌱 Daftar Sustainability Reporting",
+        "☀️ Info Training PLTS",
+        "📊 Info Basic Statistics",
+        "💬 WA Admin",
+      ],
       actionLink: {
-        label: "Daftar Commissioning Oil & Gas Online (13 Nov)",
-        url: "/pendaftaran?training=commissioning-oil-gas-pembangkit-online",
+        label: "Daftar Bootcamp Sustainability Reporting (18 Des)",
+        url: REGISTRATION_LINK_SR,
+      },
+    };
+  }
+
+  // 1b-2. Sustainability Reporting / ESG Bootcamp Specific Query
+  if (text.includes("sustainability") || text.includes("reporting") || text.includes("esg") || text.includes("zonaebt") || text.includes("karbon")) {
+    return {
+      text:
+        "🌱 **Program Unggulan Terdekat: BOOTCAMP SUSTAINABILITY REPORTING**\n\n" +
+        "Diselenggarakan oleh **PT Mosha Sinalsal Solusi, Zonaebt & Masebi** via Online Zoom Meeting.\n\n" +
+        "• 🗓️ **Jadwal**: 18 Desember 2026 s.d. 23 Januari 2027 (9 Pertemuan / 9+ Sesi Live & Intensif)\n" +
+        "• 💰 **Biaya Spesial**: **Rp 3.100.000** *(Harga Normal Rp 5.000.000 — Hemat 38%)*\n" +
+        "• 📚 **Silabus 9 Modul**:\n" +
+        "  01. Fondasi Sustainability Reporting & Lanskap Standar\n" +
+        "  02. Materialitas & Keterlibatan Pemangku Kepentingan\n" +
+        "  03. Tata Kelola, Strategi & Kerangka Laporan\n" +
+        "  04. Kinerja Lingkungan: Energi, Emisi & Iklim\n" +
+        "  05. Kinerja Sosial & Ekonomi\n" +
+        "  06. Pengelolaan Data, Pengendalian Internal & Assurance\n" +
+        "  07. Penulisan Laporan, Storytelling & Anti-Greenwashing\n" +
+        "  08. Clinic Review Draft, Finalisasi & Komunikasi Laporan\n" +
+        "  09. Presentasi Final Project & Penutupan\n" +
+        "• 🎁 **Benefit**: E-Sertifikat kelulusan, Gratis mini class Zonaebt, E-Sertifikat karbon, Mentor berpengalaman, Recording & Materi, Study case, Group diskusi bareng mentor.\n\n" +
+        "📝 Form Pendaftaran: [/pendaftaran-sustainability-reporting](/pendaftaran-sustainability-reporting)\n" +
+        "📞 WhatsApp Admin: 082268195332 / 081261014705",
+      options: ["📝 Daftar Sekarang", "📅 Lihat Jadwal Lainnya", "💬 Chat WA Admin"],
+      actionLink: {
+        label: "Daftar Bootcamp Sustainability Reporting",
+        url: REGISTRATION_LINK_SR,
+      },
+    };
+  }
+
+  // 1b-3. Basic Statistics For Industries Specific Query
+  if (text.includes("statistik") || text.includes("statistic") || text.includes("spc") || text.includes("minitab")) {
+    return {
+      text:
+        "📊 **Training Offline: Basic Statistics For Industries (SPC & Minitab)**\n\n" +
+        "Pelatihan praktis memahami metode statistik dalam pengendalian dan peningkatan proses industri.\n\n" +
+        "• 📍 **Lokasi**: Komplek Pertokoan Bukit Kemuning Blok DD3 No. 02, Batam\n" +
+        "• ⏰ **Waktu**: 18.30 – 21.00 WIB (2 Pertemuan / Tersedia Batch Reguler & In-House)\n" +
+        "• 💰 **Biaya**: **Rp 600.000**\n" +
+        "• 📚 **Outline Materi**: Intro To Stats, Basic Stats, SPC, Subgrouping, Hypothesis Testing, Cont Y/Cont X, Cont Y/Disk X, Sample Size & Power.\n" +
+        "• 🎁 **Benefit**: Softcopy Modul, Sertifikat Training, Rekaman Video, Group Diskusi Mentor, Info Loker.\n\n" +
+        "📝 Form Pendaftaran: [/pendaftaran-basic-statistics-for-industries](/pendaftaran-basic-statistics-for-industries)\n" +
+        "📞 WhatsApp Admin: 082268195332",
+      options: ["📅 Lihat Jadwal Lainnya", "💬 Chat WA Admin"],
+      actionLink: {
+        label: "Buka Form Daftar Basic Statistics",
+        url: "/pendaftaran-basic-statistics-for-industries",
       },
     };
   }
@@ -734,11 +786,11 @@ function generateSmartConsultantResponse(
         "  5. Koneksi Jaringan Pintar & Metering\n" +
         "  6. Desain & Prosedur Commissioning PLTS\n" +
         "• 🎁 **Benefit**: Softcopy Modul Training, Sertifikat Dari Perusahaan, Rekaman Video Training, Bergabung Dalam Grup & Komunitas PLTS, Peluang Kerjasama Bisnis.\n\n" +
-        "📝 Formulir pendaftaran resmi: [bit.ly/3T6EePy](https://bit.ly/3T6EePy)\n" +
+        "📝 Formulir pendaftaran resmi: [/pendaftaran-plts-commissioning](/pendaftaran-plts-commissioning)\n" +
         "📞 WhatsApp Pendaftaran: 0822268195332 / 082392907198",
-      options: ["📝 Daftar PLTS (bit.ly/3T6EePy)", "💬 Chat WA Admin PLTS", "🆕 Lihat Training HOMER Pro (Terbaru)"],
+      options: ["📝 Daftar PLTS Online", "💬 Chat WA Admin PLTS", "📅 Training yang akan datang"],
       actionLink: {
-        label: "Buka Form Daftar PLTS (bit.ly/3T6EePy)",
+        label: "Buka Form Daftar PLTS",
         url: REGISTRATION_LINK_PLTS,
       },
     };
@@ -748,16 +800,16 @@ function generateSmartConsultantResponse(
   if (text.includes("oil") || text.includes("gas") || text.includes("migas") || text.includes("tatap muka batam")) {
     return {
       text:
-        "⚙️ **Pelatihan Tatap Muka: Commissioning Fasilitas Oil & Gas & Pembangkit Listrik**\n\n" +
-        "Diselenggarakan secara tatap muka langsung (offline) di Batam bersama instruktur berpengalaman industri.\n\n" +
-        "• 🗓️ **Hari & Tanggal**: 26 – 27 September 2026 (Sabtu & Minggu)\n" +
-        "• ⏰ **Waktu**: 13.30 – 18.00 WIB\n" +
-        "• 📍 **Lokasi**: Ruko Bukit Kemuning Blok DD3 No. 02, Batam\n" +
-        "• 📚 **10 Modul Lengkap**: Precommissioning, P&ID Markup, Mechanical Completion, ITR, Vendor Support, Piping, E&I, Hydrocarbon Startup & Handover.\n" +
+        "⚙️ **Pelatihan Commissioning Fasilitas Oil & Gas & Pembangkit Listrik**\n\n" +
+        "Tersedia dalam kelas **Online** maupun **Tatap Muka (Offline Batam)** bersama instruktur berpengalaman industri:\n\n" +
+        "• 💻 **Kelas Online Intensif (7 Topik)**: **Rp 600.000** (`/pendaftaran-commissioning-oil-gas-pembangkit-online`)\n" +
+        "• 💻 **Kelas Online Reguler (2 x 2,5 Jam)**: **Rp 500.000** (`/pendaftaran?training=oil-gas-power-plant-online`)\n" +
+        "• 📍 **Kelas Tatap Muka Batam (2 Hari / 10 Modul)**: **Rp 1.500.000** — Ruko Bukit Kemuning Blok DD3 No. 02, Batam\n" +
+        "• 📚 **Materi Utama**: Precommissioning, P&ID Markup, Mechanical Completion, ITR, Vendor Support, Piping, E&I, Hydrocarbon Startup & Handover.\n" +
         "• 🎁 **Benefit**: Softcopy Modul, Sertifikat Lembaga Training, Real Project Drawing/ITR, Kisi-Kisi Interview, Rekaman Video.\n\n" +
-        "📝 Formulir pendaftaran: [bit.ly/4cz9xct](https://bit.ly/4cz9xct)\n" +
+        "📝 Formulir pendaftaran: [/pendaftaran-commissioning-oil-gas-pembangkit-online](/pendaftaran-commissioning-oil-gas-pembangkit-online)\n" +
         "📞 WhatsApp Admin: 082268195332",
-      options: ["📝 Daftar Oil & Gas (bit.ly/4cz9xct)", "💬 WA Admin Batam", "☀️ Lihat Training PLTS Online"],
+      options: ["📝 Daftar Oil & Gas Online", "💬 WA Admin Batam", "📅 Training yang akan datang"],
       actionLink: {
         label: "Buka Form Daftar Oil & Gas",
         url: REGISTRATION_LINK_OIL_GAS,
@@ -777,18 +829,19 @@ function generateSmartConsultantResponse(
     return {
       text:
         "💳 **Informasi Biaya & Pembayaran Pelatihan PT Mosha Sinalsal Solusi:**\n\n" +
-        "• **Training Offline Basic Statistics For Industries (28-29 Nov 2026)**: Rp 600.000 *(Terbaru!)*\n" +
-        "• **Training Commissioning Oil & Gas & Pembangkit (Online - 13 Nov 2026)**: Rp 600.000\n" +
-        "• **Bootcamp Corporate ESG Strategy (Online - 6 Nov 2026)**: Rp 3.100.000\n" +
-        "• **Training HOMER PRO (Online - 1 Nov 2026)**: Rp 300.000\n" +
-        "• **Training PLTS (Online - 29 Nov 2026)**: Rp 300.000\n" +
-        "• **Training Oil & Gas (Offline Batam)**: Rp 1.500.000\n\n" +
+        "• **Bootcamp Sustainability Reporting (18 Des 2026 – 23 Jan 2027)**: **Rp 3.100.000** *(Terdekat! Promo dari Rp 5 Juta)*\n" +
+        "• **Bootcamp Corporate ESG Strategy (Online)**: **Rp 3.100.000**\n" +
+        "• **Pengenalan, Desain & Commissioning PLTS (Online - Batch Des)**: **Rp 300.000**\n" +
+        "• **Training HOMER PRO – PLTS Hybrid (Online)**: **Rp 300.000**\n" +
+        "• **Training Offline Basic Statistics For Industries (Batam)**: **Rp 600.000**\n" +
+        "• **Commissioning Oil & Gas & Pembangkit (Online)**: **Rp 500.000 – Rp 600.000**\n" +
+        "• **Commissioning Oil & Gas (Offline Batam)**: **Rp 1.500.000**\n\n" +
         "📝 **Rekening Resmi Pembayaran:**\n" +
         "• **Bank Central Asia (BCA)**: 3262681995\n" +
         "• **Atas Nama**: PT Mosha Sinalsal Solusi\n" +
         "• **Email Konfirmasi**: moshasolusi@gmail.com | staff@moshassolusi.com | emosag@moshassolusi.com\n\n" +
         "Anda dapat langsung mendaftar dan mengunggah bukti transfer melalui formulir online kami:",
-      options: ["🆕 Daftar HOMER Pro (Rp 300rb)", "📝 Buka Formulir Pendaftaran", "💬 Hubungi WA Training", "📅 Jadwal Terdekat"],
+      options: ["🌱 Daftar Sustainability Reporting", "📝 Buka Formulir Pendaftaran", "💬 Hubungi WA Training", "📅 Training yang akan datang"],
       actionLink: {
         label: "Buka Formulir Pendaftaran & Bayar",
         url: "/pendaftaran",
@@ -833,13 +886,13 @@ function generateSmartConsultantResponse(
     return {
       text:
         "📚 **PT Mosha Sinalsal Solusi Menyediakan 40+ Program Training & Sertifikasi:**\n\n" +
-        "1. **Commissioning & Engineering**: Oil & Gas, Power Plant, Mechanical Piping, E&I, Tube Fitting\n" +
-        "2. **Renewable Energy (PLTS)**: Teori, Praktik, Design (PVsyst/Helioscope), Hybrid HOMER Pro, Sertifikasi KEBTKE ESDM\n" +
-        "3. **Sustainability & ESG**: Audit Energi, GHG Emission Accounting, ESG & ESGRC (BNSP)\n" +
-        "4. **Manajemen Proyek & Software**: PMP (BNSP), MS Project, AutoCAD / Drafter, Minitab\n" +
-        "5. **K3 & Sertifikasi Kompetensi**: K3 Umum, K3 Listrik, K3 BNSP, PLTSa, IPTL, PLTD\n" +
+        "1. **Sustainability & ESG**: Bootcamp Sustainability Reporting (18 Des 2026 – 23 Jan 2027), Bootcamp Corporate ESG Strategy, Audit Energi, GHG Emission, ESG & ESGRC (BNSP)\n" +
+        "2. **Renewable Energy (PLTS)**: Pengenalan, Desain & Commissioning PLTS, HOMER Pro Hybrid, PVsyst/Helioscope, Sertifikasi KEBTKE ESDM\n" +
+        "3. **Commissioning & Engineering**: Oil & Gas, Power Plant, Mechanical Piping, E&I, Tube Fitting\n" +
+        "4. **Industrial Statistics & Quality**: Basic Statistics For Industries (SPC & Minitab), Continuous Improvement\n" +
+        "5. **Manajemen Proyek & K3**: PMP (BNSP), MS Project, AutoCAD, K3 Umum, K3 Listrik, K3 BNSP\n" +
         "6. **Microsoft Apps & AI**: Excel, Power BI, Copilot & AI Productivity",
-      options: ["🎓 Cari Pelatihan yang Cocok", "📜 Sertifikasi Resmi BNSP", "💬 Tanya WA Admin"],
+      options: ["📅 Training yang akan datang", "🌱 Bootcamp Sustainability Reporting", "🎓 Cari Pelatihan yang Cocok"],
       actionLink: {
         label: "Konsultasi via WA",
         url: WHATSAPP_TRAINING_URL,
@@ -852,13 +905,13 @@ function generateSmartConsultantResponse(
     return {
       text:
         "📝 **Cara Pendaftaran Pelatihan di PT Mosha Sinalsal Solusi:**\n\n" +
-        "1. Isi formulir pendaftaran resmi online melalui tautan di bawah\n" +
-        "2. Konfirmasi bukti pembayaran/administrasi ke Admin Training via WhatsApp\n" +
-        "3. Dapatkan modul, akses kelas, dan jadwal briefing peserta\n\n" +
-        "Link pendaftaran resmi: [https://bit.ly/4cz9xct](https://bit.ly/4cz9xct)",
-      options: ["💬 Chat Admin WA", "📅 Jadwal Terdekat", "💳 Info Rekening BCA"],
+        "1. Pilih program pelatihan & isi formulir pendaftaran resmi online melalui tautan di bawah\n" +
+        "2. Transfer biaya pendaftaran ke **BCA 3262681995 a.n. PT Mosha Sinalsal Solusi** & unggah bukti transfer di form\n" +
+        "3. Dapatkan konfirmasi akses kelas, modul, dan jadwal briefing peserta\n\n" +
+        "Link pendaftaran resmi: [/pendaftaran](/pendaftaran) (khusus Sustainability Reporting: [/pendaftaran-sustainability-reporting](/pendaftaran-sustainability-reporting))",
+      options: ["🌱 Daftar Sustainability Reporting", "📅 Training yang akan datang", "💬 Chat Admin WA"],
       actionLink: {
-        label: "Buka Form Pendaftaran Bitly",
+        label: "Buka Formulir Pendaftaran Resmi",
         url: REGISTRATION_LINK,
       },
     };
