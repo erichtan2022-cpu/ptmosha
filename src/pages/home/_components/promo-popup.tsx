@@ -29,6 +29,28 @@ interface PromoBanner {
 
 const PROMO_BANNERS: PromoBanner[] = [
   {
+    id: "proyek-karbon",
+    trainingId: "proyek-karbon",
+    title: "Bootcamp Proyek Karbon (Mencetak Developer Handal Pasar Karbon Nasional & Global)",
+    category: "ESG & Sustainability",
+    flyerImage: "/images/flyer-proyek-karbon.jpg",
+    schedule: "16 Des 2026 – 20 Jan 2027",
+    time: "9 Pertemuan · Online Zoom",
+    mode: "Online Zoom Meeting",
+    fee: "Rp 3.100.000",
+    badgeText: "Bootcamp Terbaru",
+    themeColor: {
+      badgeBg: "bg-green-600",
+      border: "border-green-500/25",
+      bgSoft: "bg-green-500/10",
+      text: "text-green-700 dark:text-green-400",
+      btn: "bg-green-600 hover:bg-green-700",
+    },
+    registerLink: "/pendaftaran-proyek-karbon",
+    waLink:
+      "https://wa.me/62822268195332?text=Halo%20PT%20Mosha%20Sinalsal%20Solusi,%20saya%20ingin%20mendaftar%20Bootcamp%20Proyek%20Karbon%20(16%20Des%202026%20-%2020%20Jan%202027)%20Rp%203.100.000",
+  },
+  {
     id: "sustainability-reporting",
     trainingId: "sustainability-reporting",
     title: "Bootcamp Sustainability Reporting (9 Pertemuan Live & Intensif)",

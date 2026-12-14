@@ -153,6 +153,10 @@ export default function ChatbotWidget() {
       q.includes("agenda") ||
       q.includes("akan datang") ||
       q.includes("upcoming") ||
+      q.includes("karbon") ||
+      q.includes("carbon") ||
+      q.includes("verra") ||
+      q.includes("srn") ||
       q.includes("sustainability") ||
       q.includes("reporting") ||
       q.includes("esg") ||
@@ -762,40 +766,71 @@ function generateSmartConsultantResponse(
     return {
       text:
         "📅 **Daftar Training yang Akan Datang & Program Unggulan PT Mosha:**\n\n" +
-        "🔥 **1. [TERDEKAT - ONLINE] BOOTCAMP SUSTAINABILITY REPORTING**\n" +
+        "🌍 **1. [TERDEKAT - ONLINE] BOOTCAMP PROYEK KARBON**\n" +
+        "• 🗓️ **Jadwal**: 16 Desember 2026 s.d. 20 Januari 2027 (9 Pertemuan)\n" +
+        "• ⏰ **Sesi**: 9+ Sesi Live & Intensif (Online Zoom Meeting)\n" +
+        "• 💰 **Biaya**: **Rp 3.100.000** *(Promo dari Rp 5.000.000 — Batas bayar 15 Des 2026)*\n" +
+        "• 📝 **Daftar**: [/pendaftaran-proyek-karbon](/pendaftaran-proyek-karbon)\n\n" +
+        "🔥 **2. [ONLINE] BOOTCAMP SUSTAINABILITY REPORTING**\n" +
         "• 🗓️ **Jadwal**: 18 Desember 2026 s.d. 23 Januari 2027 (9 Pertemuan)\n" +
         "• ⏰ **Sesi**: 9+ Sesi Live & Intensif (Online Zoom Meeting)\n" +
         "• 💰 **Biaya**: **Rp 3.100.000** *(Promo dari Rp 5.000.000 — Batas bayar 17 Des 2026)*\n" +
-        "• 🏢 **Penyelenggara**: PT Mosha, Zonaebt & Masebi\n" +
         "• 📝 **Daftar**: [/pendaftaran-sustainability-reporting](/pendaftaran-sustainability-reporting)\n\n" +
-        "☀️ **2. [ONLINE] Pengenalan, Desain & Commissioning PLTS**\n" +
-        "• 🗓️ **Jadwal**: Minggu, 13 Desember 2026\n" +
-        "• ⏰ **Waktu**: 18.30 – 21.30 WIB (Google Meet / Zoom)\n" +
+        "☀️ **3. [ONLINE] Pengenalan, Desain & Commissioning PLTS**\n" +
+        "• 🗓️ **Jadwal**: Minggu, 13 Desember 2026 | 18.30 – 21.30 WIB (Google Meet / Zoom)\n" +
         "• 💰 **Biaya**: **Rp 300.000**\n" +
         "• 📝 **Daftar**: [/pendaftaran-plts-commissioning](/pendaftaran-plts-commissioning)\n\n" +
-        "📊 **3. [OFFLINE BATAM] Basic Statistics For Industries (SPC & Minitab)**\n" +
-        "• 📍 **Lokasi**: Ruko Bukit Kemuning Blok DD3 No. 02, Batam\n" +
-        "• 💰 **Biaya**: **Rp 600.000** *(Tersedia Batch Reguler & In-House)*\n" +
+        "📊 **4. [OFFLINE BATAM] Basic Statistics For Industries (SPC & Minitab)**\n" +
+        "• 📍 **Lokasi**: Ruko Bukit Kemuning Blok DD3 No. 02, Batam | **Rp 600.000**\n" +
         "• 📝 **Daftar**: [/pendaftaran-basic-statistics-for-industries](/pendaftaran-basic-statistics-for-industries)\n\n" +
-        "⚙️ **4. [ONLINE & OFFLINE BATAM] Commissioning Oil & Gas & Pembangkit Listrik**\n" +
+        "⚙️ **5. [ONLINE & OFFLINE BATAM] Commissioning Oil & Gas & Pembangkit Listrik**\n" +
         "• 💰 **Biaya**: Online **Rp 500rb–600rb** | Offline Batam **Rp 1.500.000**\n" +
         "• 📝 **Daftar**: [/pendaftaran-commissioning-oil-gas-pembangkit-online](/pendaftaran-commissioning-oil-gas-pembangkit-online)\n\n" +
         "Pelatihan mana yang ingin Anda ikuti?",
       options: [
+        "🌍 Daftar Proyek Karbon",
         "🌱 Daftar Sustainability Reporting",
         "☀️ Info Training PLTS",
-        "📊 Info Basic Statistics",
         "💬 WA Admin",
       ],
       actionLink: {
-        label: "Daftar Bootcamp Sustainability Reporting (18 Des)",
-        url: REGISTRATION_LINK_SR,
+        label: "Daftar Bootcamp Proyek Karbon (16 Des)",
+        url: "/pendaftaran-proyek-karbon",
+      },
+    };
+  }
+
+  // 1b-1. Proyek Karbon Specific Query
+  if (text.includes("proyek karbon") || text.includes("bootcamp karbon") || text.includes("karbon") || text.includes("carbon") || text.includes("verra") || text.includes("srn")) {
+    return {
+      text:
+        "🌍 **Program Unggulan Terdekat: BOOTCAMP PROYEK KARBON**\n\n" +
+        "Mencetak Developer Handal untuk Pasar Karbon Nasional dan Global bersama **PT Mosha Sinalsal Solusi, Zonaebt & Masebi** via Online Zoom Meeting.\n\n" +
+        "• 🗓️ **Jadwal**: 16 Desember 2026 s.d. 20 Januari 2027 (9 Pertemuan / 9+ Sesi Live & Intensif)\n" +
+        "• 💰 **Biaya Spesial**: **Rp 3.100.000** *(Harga Normal Rp 5.000.000 — Hemat 38%)*\n" +
+        "• 📚 **Silabus 9 Modul**:\n" +
+        "  01. Lanskap Pasar Karbon, Regulasi & Peran Developer\n" +
+        "  02. Siklus Proyek, Seleksi Ide & Kelayakan Awal\n" +
+        "  03. Dasar Teknis Kuantifikasi: Baseline, Additionality, Leakage & Permanence\n" +
+        "  04. Penyusunan DRAM untuk SRN PPI\n" +
+        "  05. Pemantauan, Penyusunan LCAM & Verifikasi\n" +
+        "  06. Registrasi Proyek di Verra (VCS)\n" +
+        "  07. Sertifikasi Gold Standard & Strategi Multi-Registri\n" +
+        "  08. Ekonomi Proyek, Kontrak, Manajemen Risiko & Clinic Review\n" +
+        "  09. Presentasi Final Project & Penutupan\n" +
+        "• 🎁 **Benefit**: E-Sertifikat kelulusan, Gratis mini class Zonaebt, E-Sertifikat karbon, Mentor berpengalaman, Recording & Materi, Study case, Group diskusi bareng mentor.\n\n" +
+        "📝 Form Pendaftaran: [/pendaftaran-proyek-karbon](/pendaftaran-proyek-karbon)\n" +
+        "📞 WhatsApp Admin: 082268195332 / 081261014705",
+      options: ["📝 Daftar Sekarang", "📅 Training yang akan datang", "💬 Chat WA Admin"],
+      actionLink: {
+        label: "Daftar Bootcamp Proyek Karbon",
+        url: "/pendaftaran-proyek-karbon",
       },
     };
   }
 
   // 1b-2. Sustainability Reporting / ESG Bootcamp Specific Query
-  if (text.includes("sustainability") || text.includes("reporting") || text.includes("esg") || text.includes("zonaebt") || text.includes("karbon")) {
+  if (text.includes("sustainability") || text.includes("reporting") || text.includes("esg") || text.includes("zonaebt")) {
     return {
       text:
         "🌱 **Program Unggulan Terdekat: BOOTCAMP SUSTAINABILITY REPORTING**\n\n" +

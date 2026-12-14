@@ -41,6 +41,10 @@ export default function App() {
               <Route path="/pendaftaran-training" element={<PendaftaranPage />} />
 
               {/* Direct QR code registration routes for all programs */}
+              <Route path="/pendaftaran-proyek-karbon" element={<PendaftaranPage />} />
+              <Route path="/pendaftaran-bootcamp-proyek-karbon" element={<PendaftaranPage />} />
+              <Route path="/pendaftaran-bootcamp-karbon" element={<PendaftaranPage />} />
+              <Route path="/pendaftaran-karbon" element={<PendaftaranPage />} />
               <Route path="/pendaftaran-sustainability-reporting" element={<PendaftaranPage />} />
               <Route path="/pendaftaran-bootcamp-sustainability-reporting" element={<PendaftaranPage />} />
               <Route path="/pendaftaran-bootcamp-sr" element={<PendaftaranPage />} />

@@ -36,6 +36,59 @@ export const BANK_ACCOUNT_DETAILS = {
 
 export const AVAILABLE_TRAININGS: TrainingOption[] = [
   {
+    id: "proyek-karbon",
+    name: "BOOTCAMP PROYEK KARBON - Rp 3.100.000",
+    shortTitle: "Bootcamp Proyek Karbon (Pasar Karbon Nasional & Global)",
+    category: "ESG & Sustainability",
+    fee: 3100000,
+    feeFormatted: "Rp 3.100.000",
+    originalFee: 5000000,
+    originalFeeFormatted: "Rp 5.000.000",
+    feeWords: "Tiga Juta Seratus Ribu Rupiah",
+    schedule: "16 Desember 2026 s.d. 20 Januari 2027 (9 pertemuan)",
+    time: "9+ Sesi Live & Intensif",
+    location: "Online Zoom Meeting",
+    mode: "Online",
+    organizer: "PT Mosha Sinalsal Solusi, Zonaebt & Masebi",
+    paymentDeadline: "15 Desember 2026",
+    description: "Mencetak Developer Handal untuk Pasar Karbon Nasional dan Global. Membahas Lanskap Pasar Karbon & Regulasi, Siklus Proyek, Kuantifikasi (Baseline, Additionality, Leakage, Permanence), Penyusunan DRAM untuk SRN PPI, LCAM & Verifikasi, Registrasi Verra (VCS), Gold Standard, hingga Ekonomi Proyek & Final Project.",
+    badge: "Bootcamp Intensif",
+    image: "/images/flyer-proyek-karbon.jpg",
+    meetUrl: "https://zoom.us/j/ptmosha-bootcamp-karbon",
+    meetInfo: "16 Des 2026 – 20 Jan 2027 (9 Pertemuan) · Online Zoom Meeting",
+    syllabus: [
+      "Lanskap Pasar Karbon, Regulasi & Peran Developer",
+      "Siklus Proyek, Seleksi Ide & Kelayakan Awal",
+      "Dasar Teknis Kuantifikasi: Baseline, Additionality, Leakage & Permanence",
+      "Penyusunan DRAM untuk SRN PPI",
+      "Pemantauan, Penyusunan LCAM & Verifikasi",
+      "Registrasi Proyek di Verra (VCS)",
+      "Sertifikasi Gold Standard & Strategi Multi-Registri",
+      "Ekonomi Proyek, Kontrak, Manajemen Risiko & Clinic Review",
+      "Presentasi Final Project & Penutupan",
+    ],
+    benefits: [
+      "E Sertifikat kelulusan",
+      "Gratis mini class Zonaebt",
+      "E Sertifikat karbon",
+      "Mentor berpengalaman",
+      "Recording & Materi",
+      "Study case",
+      "Group diskusi bareng mentor",
+    ],
+    slugAliases: [
+      "proyek-karbon",
+      "bootcamp-proyek-karbon",
+      "bootcamp-karbon",
+      "karbon",
+      "carbon",
+      "pendaftaran-proyek-karbon",
+      "pendaftaran-bootcamp-proyek-karbon",
+      "pendaftaran-bootcamp-karbon",
+      "pendaftaran-karbon",
+    ],
+  },
+  {
     id: "sustainability-reporting",
     name: "BOOTCAMP SUSTAINABILITY REPORTING - Rp 3.100.000",
     shortTitle: "Bootcamp Sustainability Reporting",
@@ -447,6 +500,9 @@ export function findTrainingBySlug(slugOrPath?: string | null): TrainingOption |
   if (byAlias) return byAlias;
 
   // 3. Substring / Keyword matching (e.g. contains "esg", "homer", "plts", "piping", "electrical", "oil")
+  if (cleaned.includes("karbon") || cleaned.includes("carbon")) {
+    return AVAILABLE_TRAININGS.find((t) => t.id === "proyek-karbon");
+  }
   if (cleaned.includes("reporting") || cleaned.includes("bootcamp-sr") || cleaned === "sr") {
     return AVAILABLE_TRAININGS.find((t) => t.id === "sustainability-reporting");
   }
