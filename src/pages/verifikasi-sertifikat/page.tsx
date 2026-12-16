@@ -93,7 +93,7 @@ export default function VerifikasiSertifikatPage() {
               (isCommissioning && (g.venue?.toLowerCase().includes("zoom") || g.venue?.toLowerCase().includes("online")));
             const isPLTS =
               g.trainingTopic?.toLowerCase().includes("plts") ||
-              g.certificateNumber?.includes("PVOL06") ||
+              g.certificateNumber?.includes("PVOL0") ||
               g.trainingCategory?.includes("PLTS");
 
             const certNumber = getCertificateNumber(g.fullName, g.certificateNumber);
