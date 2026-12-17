@@ -751,7 +751,7 @@ export default function FeaturedTrainingCard() {
           </motion.div>
 
           {/* =========================================================================
-              CARD 2: COMMISSIONING OIL & GAS & PEMBANGKIT LISTRIK (ONLINE - 13 NOV 2026 - TERBARU)
+              CARD 2: COMMISSIONING OIL & GAS & PEMBANGKIT LISTRIK (ONLINE - 8 JAN 2027 - TERBARU)
               ========================================================================= */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -814,11 +814,11 @@ export default function FeaturedTrainingCard() {
                 <div className="p-3 rounded-xl bg-orange-500/5 border border-orange-500/20 space-y-1.5 text-xs">
                   <div className="flex items-center gap-2 text-foreground">
                     <Calendar className="size-3.5 text-orange-500 shrink-0" />
-                    <span className="font-bold">Jumat, 13 November 2026</span>
+                    <span className="font-bold">Jumat, 8 Januari 2027</span>
                   </div>
                   <div className="flex items-center gap-2 text-muted-foreground">
                     <Clock className="size-3.5 text-orange-500 shrink-0" />
-                    <span>18.00 – 22.00 WIB</span>
+                    <span>18.00 – 21.30 WIB</span>
                   </div>
                   <div className="flex items-center gap-2 text-muted-foreground">
                     <Video className="size-3.5 text-orange-500 shrink-0" />
@@ -888,7 +888,7 @@ export default function FeaturedTrainingCard() {
                     </Badge>
                   </div>
                   <p className="text-[11px] text-muted-foreground">
-                    Batas bayar: <strong className="text-foreground">12 Nov 2026</strong> • BCA 3262681995
+                    Batas bayar: <strong className="text-foreground">7 Jan 2027</strong> • BCA 3262681995
                   </p>
                 </div>
               </div>
@@ -923,7 +923,7 @@ export default function FeaturedTrainingCard() {
           </motion.div>
 
           {/* =========================================================================
-              CARD 2: HOMER PRO – DESAIN, SIMULASI & ANALISIS PLTS HYBRID (1 NOV 2026)
+              CARD 2: HOMER PRO – DESAIN, SIMULASI & ANALISIS PLTS HYBRID (28 DES 2026)
               ========================================================================= */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -940,14 +940,14 @@ export default function FeaturedTrainingCard() {
               <div
                 onClick={() =>
                   setPreviewImage({
-                    src: "/images/flyer-pelatihan-homer-pro.png",
+                    src: "/images/flyer-homer-pro.jpg",
                     title: "Brosur Pelatihan HOMER Pro",
                   })
                 }
                 className="relative bg-slate-950 p-2.5 h-48 sm:h-52 flex items-center justify-center border-b border-border overflow-hidden cursor-pointer group/img"
               >
                 <img
-                  src="/images/flyer-pelatihan-homer-pro.png"
+                  src="/images/flyer-homer-pro.jpg"
                   alt="Brosur Pelatihan HOMER Pro"
                   className="h-full w-auto max-w-full object-contain drop-shadow-md rounded transition-transform duration-500 group-hover/img:scale-105"
                 />
@@ -986,11 +986,11 @@ export default function FeaturedTrainingCard() {
                 <div className="p-3 rounded-xl bg-blue-500/5 border border-blue-500/20 space-y-1.5 text-xs">
                   <div className="flex items-center gap-2 text-foreground">
                     <Calendar className="size-3.5 text-blue-500 shrink-0" />
-                    <span className="font-bold">Minggu, 1 Nov 2026</span>
+                    <span className="font-bold">Senin, 28 Des 2026</span>
                   </div>
                   <div className="flex items-center gap-2 text-muted-foreground">
                     <Clock className="size-3.5 text-blue-500 shrink-0" />
-                    <span>18.00 – 21.30 WIB</span>
+                    <span>18.30 – 21.30 WIB</span>
                   </div>
                   <div className="flex items-center gap-2 text-muted-foreground">
                     <Video className="size-3.5 text-blue-500 shrink-0" />
@@ -1049,7 +1049,7 @@ export default function FeaturedTrainingCard() {
                     </Badge>
                   </div>
                   <p className="text-[11px] text-muted-foreground">
-                    Batas bayar: <strong className="text-foreground">31 Okt 2026</strong> • BCA 3262681995
+                    Batas bayar: <strong className="text-foreground">27 Des 2026</strong> • BCA 3262681995
                   </p>
                 </div>
               </div>
@@ -1067,7 +1067,7 @@ export default function FeaturedTrainingCard() {
                 </Link>
               </Button>
               <a
-                href="https://wa.me/62822268195332?text=Halo%20PT%20Mosha%20Sinalsal%20Solusi,%20saya%20ingin%20mendaftar%20Pelatihan%20HOMER%20Pro%201%20November%202026"
+                href="https://wa.me/62822268195332?text=Halo%20PT%20Mosha%20Sinalsal%20Solusi,%20saya%20ingin%20mendaftar%20Pelatihan%20HOMER%20Pro%2028%20Desember%202026"
                 target="_blank"
                 rel="noopener noreferrer"
               >

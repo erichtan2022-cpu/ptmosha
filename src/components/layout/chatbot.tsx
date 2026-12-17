@@ -783,9 +783,14 @@ function generateSmartConsultantResponse(
         "📊 **4. [OFFLINE BATAM] Basic Statistics For Industries (SPC & Minitab)**\n" +
         "• 📍 **Lokasi**: Ruko Bukit Kemuning Blok DD3 No. 02, Batam | **Rp 600.000**\n" +
         "• 📝 **Daftar**: [/pendaftaran-basic-statistics-for-industries](/pendaftaran-basic-statistics-for-industries)\n\n" +
-        "⚙️ **5. [ONLINE & OFFLINE BATAM] Commissioning Oil & Gas & Pembangkit Listrik**\n" +
-        "• 💰 **Biaya**: Online **Rp 500rb–600rb** | Offline Batam **Rp 1.500.000**\n" +
+        "⚙️ **5. [ONLINE] Commissioning Fasilitas Oil & Gas & Pembangkit Listrik**\n" +
+        "• 🗓️ **Jadwal**: Jumat, 8 Januari 2027 | 18.00 – 21.30 WIB (Google Meet)\n" +
+        "• 💰 **Biaya**: **Rp 600.000** *(Offline Batam juga tersedia: Rp 1.500.000)*\n" +
         "• 📝 **Daftar**: [/pendaftaran-commissioning-oil-gas-pembangkit-online](/pendaftaran-commissioning-oil-gas-pembangkit-online)\n\n" +
+        "🖥️ **6. [ONLINE] HOMER PRO – Desain, Simulasi & Analisis PLTS Hybrid**\n" +
+        "• 🗓️ **Jadwal**: Senin, 28 Desember 2026 | 18.30 – 21.30 WIB (Google Meet)\n" +
+        "• 💰 **Biaya**: **Rp 300.000**\n" +
+        "• 📝 **Daftar**: [/pendaftaran-homer-pro](/pendaftaran-homer-pro)\n\n" +
         "Pelatihan mana yang ingin Anda ikuti?",
       options: [
         "🌍 Daftar Proyek Karbon",
@@ -884,8 +889,9 @@ function generateSmartConsultantResponse(
     return {
       text:
         "🖥️ **Training HOMER PRO – Desain, Simulasi & Analisis PLTS Hybrid Menggunakan HOMER Pro**\n\n" +
-        "Diselenggarakan oleh **PT Mosha Sinalsal Solusi & Masebi** secara Online via Google Meet *(Tersedia Batch Reguler / In-House / Rekaman)*.\n\n" +
-        "• ⏰ **Durasi**: 18.00 – 21.30 WIB\n" +
+        "Diselenggarakan oleh **PT Mosha Sinalsal Solusi & Masebi** secara Online via Google Meet.\n\n" +
+        "• 🗓️ **Hari & Tanggal**: Senin, 28 Desember 2026\n" +
+        "• ⏰ **Waktu**: 18.30 – 21.30 WIB\n" +
         "• 💻 **Platform**: Online via Google Meet\n" +
         "• 💰 **Biaya**: **Rp 300.000**\n" +
         "• ⚡ **Topik Bahasan Utama**:\n" +
@@ -939,7 +945,7 @@ function generateSmartConsultantResponse(
       text:
         "⚙️ **Pelatihan Commissioning Fasilitas Oil & Gas & Pembangkit Listrik**\n\n" +
         "Tersedia dalam kelas **Online** maupun **Tatap Muka (Offline Batam)** bersama instruktur berpengalaman industri:\n\n" +
-        "• 💻 **Kelas Online Intensif (7 Topik)**: **Rp 600.000** (`/pendaftaran-commissioning-oil-gas-pembangkit-online`)\n" +
+        "• 💻 **Kelas Online Intensif (7 Topik)**: **Jumat, 8 Januari 2027 (18.00 – 21.30 WIB)** — **Rp 600.000** (`/pendaftaran-commissioning-oil-gas-pembangkit-online`)\n" +
         "• 💻 **Kelas Online Reguler (2 x 2,5 Jam)**: **Rp 500.000** (`/pendaftaran?training=oil-gas-power-plant-online`)\n" +
         "• 📍 **Kelas Tatap Muka Batam (2 Hari / 10 Modul)**: **Rp 1.500.000** — Ruko Bukit Kemuning Blok DD3 No. 02, Batam\n" +
         "• 📚 **Materi Utama**: Precommissioning, P&ID Markup, Mechanical Completion, ITR, Vendor Support, Piping, E&I, Hydrocarbon Startup & Handover.\n" +

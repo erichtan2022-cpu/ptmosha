@@ -49,12 +49,12 @@ YOUR MANDATE:
       • Topik: Intro To Stats, Basic Stats, SPC, Subgrouping, Hypothesis Testing, Cont Y/Cont X, Cont Y/Disk X, Sample Size & Power.
       • Link Daftar: https://moshassolusi.com/pendaftaran-basic-statistics-for-industries (/pendaftaran-basic-statistics-for-industries) | WA Admin: 082268195332
    D. [ONLINE & OFFLINE BATAM] "Commissioning Fasilitas Oil & Gas & Pembangkit Listrik"
-      • Kelas Online Intensif (7 Topik): Rp 600.000 — Link: /pendaftaran-commissioning-oil-gas-pembangkit-online
+      • Kelas Online Intensif (7 Topik): Jumat, 8 Januari 2027 | 18.00 – 21.30 WIB (Batas bayar: 7 Januari 2027) | Rp 600.000 — Link: /pendaftaran-commissioning-oil-gas-pembangkit-online
       • Kelas Online Reguler (2 x 2,5 Jam): Rp 500.000 — Link: /pendaftaran?training=oil-gas-power-plant-online
       • Kelas Offline Tatap Muka Batam (2 Hari / 10 Modul, Ruko Bukit Kemuning DD3 No. 02 Batam): Rp 1.500.000 — Link: /pendaftaran?training=oil-gas-power-plant-offline
-   E. [ONLINE] Program Unggulan Lainnya (Batch Reguler / In-House):
+   E. [ONLINE] Program Unggulan Lainnya:
       • Corporate ESG Strategy & Sustainability Management Bootcamp (8+ Sesi Live Zoom, Rp 3.100.000) — Link: /pendaftaran-corporate-esg-strategy
-      • HOMER PRO – Desain, Simulasi & Analisis PLTS Hybrid (Online Google Meet, Rp 300.000) — Link: /pendaftaran-homer-pro
+      • HOMER PRO – Desain, Simulasi & Analisis PLTS Hybrid (Senin, 28 Desember 2026 | 18.30 – 21.30 WIB, Online Google Meet, Rp 300.000) — Link: /pendaftaran-homer-pro
       • Commissioning Mechanical & Piping (Online, Rp 450.000) & Commissioning Electrical & Instrumentation (Online, Rp 450.000)
 4. If a user asks what is the difference between them, explain clearly:
    - Bootcamp Sustainability Reporting (Terdekat: 18 Des 2026 – 23 Jan 2027): Fokus praktik penyusunan Sustainability Report standar industri (9 pertemuan, online Zoom, Rp 3.100.000).
@@ -196,13 +196,13 @@ PELATIHAN TERDEKAT / YANG AKAN DATANG (UPCOMING - OPEN REGISTRATION):
    • Tautan Pendaftaran: https://moshassolusi.com/pendaftaran-basic-statistics-for-industries (/pendaftaran-basic-statistics-for-industries)
 
 4. [ONLINE & OFFLINE BATAM] Commissioning Fasilitas Oil & Gas dan Pembangkit Listrik
-   • Online Intensif (7 Topik): Rp 600.000 — /pendaftaran-commissioning-oil-gas-pembangkit-online
+   • Online Intensif (7 Topik): Jumat, 8 Januari 2027 | 18.00 – 21.30 WIB | Rp 600.000 — /pendaftaran-commissioning-oil-gas-pembangkit-online
    • Online Reguler (2 x 2,5 Jam): Rp 500.000 — /pendaftaran?training=oil-gas-power-plant-online
    • Offline Batam (2 Hari / 10 Modul, Ruko Bukit Kemuning DD3 No. 02 Batam): Rp 1.500.000 — /pendaftaran?training=oil-gas-power-plant-offline
 
-5. [ONLINE] Program Unggulan Lainnya (Batch Reguler / In-House):
+5. [ONLINE] Program Unggulan Lainnya:
    • Bootcamp Corporate ESG Strategy & Sustainability Management (Rp 3.100.000) — /pendaftaran-corporate-esg-strategy
-   • Training HOMER Pro – Desain, Simulasi & Analisis PLTS Hybrid (Rp 300.000) — /pendaftaran-homer-pro
+   • Training HOMER Pro – Desain, Simulasi & Analisis PLTS Hybrid (Senin, 28 Desember 2026 | 18.30 – 21.30 WIB | Rp 300.000) — /pendaftaran-homer-pro
    • Commissioning Mechanical & Piping (Online, Rp 450.000) & Commissioning Electrical & Instrumentation (Online, Rp 450.000)
 
 [AVAILABLE TRAINING CATALOG (${trainings.length} TOPICS)]

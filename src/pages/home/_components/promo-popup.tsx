@@ -117,13 +117,35 @@ const PROMO_BANNERS: PromoBanner[] = [
       "https://wa.me/62822268195332?text=Halo%20PT%20Mosha%20Sinalsal%20Solusi,%20saya%20ingin%20mendaftar%20Training%20Basic%20Statistics%20For%20Industries%20Rp%20600.000",
   },
   {
+    id: "homer-pro",
+    trainingId: "homer-pro",
+    title: "Training HOMER PRO – Desain, Simulasi & Analisis PLTS Hybrid",
+    category: "Renewable Energy (PLTS)",
+    flyerImage: "/images/flyer-homer-pro.jpg",
+    schedule: "Senin, 28 Des 2026",
+    time: "18.30 – 21.30 WIB",
+    mode: "Online via Google Meet",
+    fee: "Rp 300.000",
+    badgeText: "Online Class",
+    themeColor: {
+      badgeBg: "bg-blue-600",
+      border: "border-blue-500/25",
+      bgSoft: "bg-blue-500/10",
+      text: "text-blue-600 dark:text-blue-400",
+      btn: "bg-blue-600 hover:bg-blue-700",
+    },
+    registerLink: "/pendaftaran?training=homer-pro",
+    waLink:
+      "https://wa.me/62822268195332?text=Halo%20PT%20Mosha%20Sinalsal%20Solusi,%20saya%20ingin%20mendaftar%20Training%20HOMER%20Pro%2028%20Desember%202026%20Rp%20300.000",
+  },
+  {
     id: "commissioning-oil-gas",
     trainingId: "commissioning-oil-gas-pembangkit-online",
     title: "Training Online Commissioning Fasilitas Oil & Gas dan Pembangkit Listrik",
     category: "Commissioning & Engineering",
     flyerImage: "/images/flyer-commissioning-oil-gas.jpg",
-    schedule: "Jumat, 13 Nov 2026",
-    time: "18.00 – 22.00 WIB",
+    schedule: "Jumat, 8 Jan 2027",
+    time: "18.00 – 21.30 WIB",
     mode: "Online Google Meet",
     fee: "Rp 600.000",
     badgeText: "Online Class",
@@ -136,7 +158,7 @@ const PROMO_BANNERS: PromoBanner[] = [
     },
     registerLink: "/pendaftaran?training=commissioning-oil-gas-pembangkit-online",
     waLink:
-      "https://wa.me/62822268195332?text=Halo%20PT%20Mosha%20Sinalsal%20Solusi,%20saya%20ingin%20mendaftar%20Training%20Commissioning%20Oil%20%26%20Gas%20%26%20Pembangkit%20Online%20Rp%20600.000",
+      "https://wa.me/62822268195332?text=Halo%20PT%20Mosha%20Sinalsal%20Solusi,%20saya%20ingin%20mendaftar%20Training%20Commissioning%20Oil%20%26%20Gas%20%26%20Pembangkit%20Online%208%20Januari%202027%20Rp%20600.000",
   },
 ];
 
